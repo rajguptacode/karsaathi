@@ -1,0 +1,14 @@
+# local data / secrets — never commit
+data/
+*.local.json
+config.local.js
+
+# node
+node_modules/
+npm-debug.log*
+
+# editor / OS
+.DS_Store
+*.swp
+.idea/
+.vscode/
