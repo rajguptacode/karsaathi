@@ -77,8 +77,11 @@ AY 2026-27 / Act 1961; `"2026-27"` = TY 2026-27 / Act 2025).
 ```
 
 Snapshots: `ks.snapshots.v1` → `[{ id, at, reason, state }]` (max 4, oldest
-dropped; reason e.g. "before import", "before reset"). Snapshots strip
-`settings.sheets`.
+dropped; reason e.g. "before import", "before reset"). Snapshots and JSON
+backups strip `settings.sheets` **and** `settings.profile.panMasked`; restoring
+a snapshot/importing keeps the current browser's sheets settings and masked
+PAN. Only `settings.sheets.url`/`token` and the masked PAN are ever stored —
+raw PAN is never persisted.
 
 Import rules:
 - Importing legs/report **replaces** `trades.legs` / `trades.onesuqReport` for
@@ -164,7 +167,7 @@ Shape = `TaxReport.to_dict()` + `schedule_hint`:
   "status": "tbc",                        // verified | tbc  (shown as a UI note)
   "currency": "INR", "moneyUnit": "paise",
   "dueDates": { "noAudit": "2027-07-31", "businessNoAudit": "2027-08-31",
-                "audit": "2027-10-31", "belated": "2027-12-31", "revised": "2028-03-31" },
+                "audit": "2027-10-31", "tp": "2027-11-30", "belated": "2027-12-31", "revised": "2028-03-31" },
   "standardDeduction": { "new": 7500000, "old": 5000000, "capAtSalary": true },
   "newRegimeSlabs": [ { "upto": 40000000, "ratePct": 0 }, { "upto": 80000000, "ratePct": 5 },
     { "upto": 120000000, "ratePct": 10 }, { "upto": 160000000, "ratePct": 15 },
@@ -186,8 +189,8 @@ Shape = `TaxReport.to_dict()` + `schedule_hint`:
                      "24bSelfOccupied": 20000000, "80D": 5000000, "80E": null, "80G": null },
   "setOff": { "hpLossInterHeadCap": 20000000, "carryForwardYears": { "stcl": 8, "ltcl": 8,
               "speculative": 4, "nonSpeculative": 8, "houseProperty": 8 } },
-  "advanceTax": { "instalments": [ { "due": "2027-06-15", "cumPct": 15 }, { "due": "2027-09-15", "cumPct": 45 },
-                 { "due": "2027-12-15", "cumPct": 75 }, { "due": "2028-03-15", "cumPct": 100 } ],
+  "advanceTax": { "instalments": [ { "due": "2026-06-15", "cumPct": 15 }, { "due": "2026-09-15", "cumPct": 45 },
+                 { "due": "2026-12-15", "cumPct": 75 }, { "due": "2027-03-15", "cumPct": 100 } ],
                  "threshold": 1000000 },
   "citations": { "newRegime": "s.202 (Act 2025; old 115BAC)", "rebate": "s.156 (old 87A)",
                  "stdDeduction": "s.19(1) (old 16(ia))", "capitalGains": "s.111A/112A (map tbc)" }

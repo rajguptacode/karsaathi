@@ -1,0 +1,11 @@
+{
+  "name": "karsaathi",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "KarSaathi — a local-first, private Indian income-tax workspace (static PWA, zero dependencies).",
+  "license": "MIT",
+  "scripts": {
+    "test": "node --test"
+  }
+}

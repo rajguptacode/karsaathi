@@ -5,8 +5,21 @@ site for **one person at a time**, built to sit on top of the owner's own data:
 OnesuQ trading output, broker tradebooks, and (optionally) Google Sheets as the
 durable copy.
 
-> **Status: Phase 0 complete — research + plan only. No app code yet.**
-> These docs are the contract for Phase 1 onward.
+> **Status: Phase 1 live shell** — public repo + GitHub Pages at
+> **https://rajguptacode.github.io/karsaathi/** (Dashboard, Settings, tax-year
+> switch, profile, snapshots and JSON backup; money/state/rules modules with
+> tests). Tax engine, importers and the rest arrive in Phases 2–7 — see
+> [docs/plan.md](docs/plan.md). Docs remain the contract.
+
+## Quickstart
+
+```sh
+# preview on Termux / any machine (no build step)
+python3 -m http.server 8000     # open http://localhost:8000/
+node --test                     # run the test suite (Node 20+; zero deps)
+```
+
+Live preview: **https://rajguptacode.github.io/karsaathi/**
 
 ## What it will do (v1)
 

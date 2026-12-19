@@ -1,6 +1,6 @@
 # QA — test strategy, fixtures, golden cases
 
-Runner: `node --test tests/` (zero dependencies, ESM `.mjs`). Python side of
+Runner: `node --test` from the repo root (zero dependencies, ESM `.mjs`; Node 24 does not accept a bare directory arg). Python side of
 the oracle: `pytest tests/test_tax.py` inside a OnesuQ checkout (only if the
 user approves adding that file there). No browser/CDP runner exists on this
 Termux device; UI is covered by pure-logic tests + a short manual phone-browser
@@ -146,7 +146,7 @@ edit.
 
 ```sh
 # once the scaffold exists
-node --test tests/
+node --test
 python3 -m http.server 8000          # manual smoke, no build step
 
 # oracle generation (inside a OnesuQ checkout; synthetic data dir)

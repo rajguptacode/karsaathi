@@ -1,9 +1,10 @@
 # Phased plan
 
-Status: **Phase 0 complete (19 Dec 2026)** — research + this documentation set.
-Nothing below Phase 0 has been built. GATE-0 is the user answering
-`docs/questions.md` (repo/name/scope confirmations). Each phase ends with a
-gate; do not start the next phase on a red gate.
+Status: **Phase 1 implemented and live (shell + state + rules)**; Phase 0
+(research + docs) is done. Phase 1 must clear its gate (review, tests, user
+smoke), then Phase 2 starts. User decisions taken: repo public, live preview on
+GitHub Pages. Each phase ends with a gate; do not start the next phase on a red
+gate.
 
 ## Rules for every phase
 
@@ -24,7 +25,7 @@ Exit gate: docs committed; open questions put to the user.
 
 | Task | Detail |
 | --- | --- |
-| Repo skeleton | `index.html`, `manifest.webmanifest`, `sw.js` (stub), `assets/{css,js,fonts}`, `rules/`, `tests/` per `architecture.md §6` |
+| Repo skeleton | `index.html`, `manifest.webmanifest`, `assets/{css,js,fonts,icons}`, `rules/`, `tests/`, `package.json`, `LICENSE`, `.nojekyll` per `architecture.md §6` (`sw.js` service worker deferred to Phase 7) |
 | Design tokens | Port `dhan-money-tracker` tokens/typography/fonts; components from `docs/design.md` |
 | Shell & router | Hash router, nav, year chip (`AY 2026-27` / `TY 2026-27`), empty states |
 | `money.js` | paise integer math, Indian grouping parser/formatter (`₹12,34,567`), `node --test` |

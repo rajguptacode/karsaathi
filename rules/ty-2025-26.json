@@ -1,0 +1,105 @@
+{
+  "taxYear": "2025-26",
+  "label": "AY 2026-27 · FY 2025-26 · Income-tax Act, 1961",
+  "act": "Income-tax Act, 1961",
+  "status": "tbc",
+  "statusNote": "Transcribed from docs/domain.md (19 Dec 2026). Verify against the notified ITR forms and Finance Act text before relying on it.",
+  "rulesVersion": "ty-2025-26@1",
+  "currency": "INR",
+  "moneyUnit": "paise",
+  "dueDates": {
+    "noAudit": "2026-07-31",
+    "businessNoAudit": "2026-08-31",
+    "audit": "2026-10-31",
+    "tp": "2026-11-30",
+    "belated": "2026-12-31",
+    "revised": "2027-03-31"
+  },
+  "standardDeduction": { "new": 7500000, "old": 5000000, "capAtSalary": true },
+  "newRegimeSlabs": [
+    { "upto": 40000000, "ratePct": 0 },
+    { "upto": 80000000, "ratePct": 5 },
+    { "upto": 120000000, "ratePct": 10 },
+    { "upto": 160000000, "ratePct": 15 },
+    { "upto": 200000000, "ratePct": 20 },
+    { "upto": 240000000, "ratePct": 25 },
+    { "upto": null, "ratePct": 30 }
+  ],
+  "oldRegimeSlabs": {
+    "lt60": [
+      { "upto": 25000000, "ratePct": 0 },
+      { "upto": 50000000, "ratePct": 5 },
+      { "upto": 100000000, "ratePct": 20 },
+      { "upto": null, "ratePct": 30 }
+    ],
+    "60to79": [
+      { "upto": 30000000, "ratePct": 0 },
+      { "upto": 50000000, "ratePct": 5 },
+      { "upto": 100000000, "ratePct": 20 },
+      { "upto": null, "ratePct": 30 }
+    ],
+    "80plus": [
+      { "upto": 50000000, "ratePct": 0 },
+      { "upto": 100000000, "ratePct": 20 },
+      { "upto": null, "ratePct": 30 }
+    ]
+  },
+  "rebate": {
+    "new": { "maxIncome": 120000000, "maxRebate": 6000000, "marginalRelief": true },
+    "old": { "maxIncome": 50000000, "maxRebate": 1250000, "marginalRelief": false },
+    "residentsOnly": true,
+    "slabTaxOnly": true
+  },
+  "surcharge": {
+    "new": [
+      { "above": 50000000, "ratePct": 10 },
+      { "above": 100000000, "ratePct": 15 },
+      { "above": 200000000, "ratePct": 25 }
+    ],
+    "old": [
+      { "above": 50000000, "ratePct": 10 },
+      { "above": 100000000, "ratePct": 15 },
+      { "above": 200000000, "ratePct": 25 },
+      { "above": 500000000, "ratePct": 37 }
+    ],
+    "specialRateCapPct": 15,
+    "marginalRelief": true
+  },
+  "cessPct": 4,
+  "capitalGains": {
+    "equityStcgPct": 20,
+    "equityLtcgPct": 12.5,
+    "equityLtcgExemption": 12500000,
+    "otherLtcgPct": 12.5,
+    "ltcgHoldingMonths": 12
+  },
+  "deductionCaps": {
+    "80C": 15000000,
+    "80CCD1B": 5000000,
+    "80TTA": 1000000,
+    "80TTB": 5000000,
+    "24bSelfOccupied": 20000000,
+    "80D": 5000000,
+    "80E": null,
+    "80G": null
+  },
+  "setOff": {
+    "hpLossInterHeadCap": 20000000,
+    "carryForwardYears": { "stcl": 8, "ltcl": 8, "speculative": 4, "nonSpeculative": 8, "houseProperty": 8 }
+  },
+  "advanceTax": {
+    "instalments": [
+      { "due": "2025-06-15", "cumPct": 15 },
+      { "due": "2025-09-15", "cumPct": 45 },
+      { "due": "2025-12-15", "cumPct": 75 },
+      { "due": "2026-03-15", "cumPct": 100 }
+    ],
+    "threshold": 1000000
+  },
+  "citations": {
+    "newRegime": "s.115BAC (Act 1961)",
+    "rebate": "s.87A (Act 1961)",
+    "stdDeduction": "s.16(ia) (Act 1961)",
+    "capitalGains": "s.111A / s.112A (Act 1961)"
+  }
+}

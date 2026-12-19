@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="KarSaathi app icon">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#173f32"/>
+      <stop offset="1" stop-color="#0e2a21"/>
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="112" fill="url(#bg)"/>
+  <rect x="18" y="18" width="476" height="476" rx="98" fill="none" stroke="#f5f0e4" stroke-opacity=".14" stroke-width="2"/>
+  <!-- paper sheet with ruled lines -->
+  <rect x="128" y="92" width="256" height="328" rx="22" fill="#f5f0e4"/>
+  <path d="M172 178h168M172 230h168M172 282h112" stroke="#10241d" stroke-opacity=".22" stroke-width="14" stroke-linecap="round"/>
+  <!-- rupee mark -->
+  <path d="M196 132h120M196 166h120M226 132c50 0 72 20 72 47 0 29-24 49-72 49h-12l88 104" fill="none" stroke="#0b5c46" stroke-width="26" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- marigold stamp seal -->
+  <circle cx="358" cy="372" r="62" fill="#d99b38"/>
+  <circle cx="358" cy="372" r="47" fill="none" stroke="#10241d" stroke-opacity=".28" stroke-width="6" stroke-dasharray="10 10"/>
+  <path d="M334 372l16 17 32-35" fill="none" stroke="#10241d" stroke-width="15" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

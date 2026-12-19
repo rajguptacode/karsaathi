@@ -1,0 +1,219 @@
+/* ============================================================
+   KarSaathi design tokens — warm paper, ink-green cover,
+   marigold seals, oversized serif figures, ruled ledger lines.
+   Values follow docs/design.md (ported palette + type scale).
+   ============================================================ */
+
+@font-face {
+  font-family: "Fraunces";
+  src: url("../fonts/fraunces-latin.woff2") format("woff2");
+  font-weight: 300 700;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Hanken Grotesk";
+  src: url("../fonts/hanken-grotesk-latin.woff2") format("woff2");
+  font-weight: 300 800;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "IBM Plex Mono";
+  src: url("../fonts/ibm-plex-mono-400.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "IBM Plex Mono";
+  src: url("../fonts/ibm-plex-mono-500.woff2") format("woff2");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "IBM Plex Mono";
+  src: url("../fonts/ibm-plex-mono-600.woff2") format("woff2");
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  --font-display: "Fraunces", "Iowan Old Style", Georgia, serif;
+  --font-sans: "Hanken Grotesk", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --text-display: clamp(2.7rem, 5.4vw, 4.25rem);
+  --text-h1: clamp(1.9rem, 3.4vw, 2.55rem);
+  --text-h2: 1.45rem;
+  --text-h3: 1.125rem;
+  --text-body-lg: 1.0625rem;
+  --text-body: 1rem;
+  --text-sm: 0.875rem;
+  --text-xs: 0.8125rem;
+  --text-2xs: 0.75rem;
+
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.25rem;
+  --space-6: 1.5rem;
+  --space-7: 2rem;
+  --space-8: 2.5rem;
+  --space-9: 3rem;
+  --space-10: 4rem;
+
+  --radius-xs: 4px;
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 18px;
+  --radius-xl: 26px;
+  --radius-pill: 999px;
+
+  --motion-fast: 160ms;
+  --motion: 240ms;
+  --motion-slow: 420ms;
+  --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --ease-in: cubic-bezier(0.4, 0, 1, 1);
+  --ease-out: cubic-bezier(0, 0, 0.2, 1);
+
+  --sidebar-w: 268px;
+  --content-max: 1240px;
+  --font-numeric: "tnum" 1, "lnum" 1;
+}
+
+:root,
+[data-theme="light"] {
+  color-scheme: light;
+  --bg: #f5f0e4;
+  --bg-deep: #ece4d3;
+  --surface: #fcf9f2;
+  --surface-2: #f2ebdc;
+  --surface-3: #e9dfcc;
+  --ink: #17251f;
+  --ink-2: #34463c;
+  --muted: #56675c;
+  --muted-2: #5f7066;
+  --line: #dcd2bf;
+  --line-soft: rgba(23, 37, 31, 0.09);
+  --line-strong: #c9bda6;
+
+  --emerald: #0b5c46;
+  --emerald-hover: #084a38;
+  --emerald-soft: #e3ece3;
+  --marigold: #d99b38;
+  --marigold-soft: #f6ead1;
+  --gold-ink: #86580f;
+  --terra: #b44b36;
+  --terra-soft: #f5e3dd;
+  --positive: #0b6b4f;
+  --negative: #a9422f;
+  --warning: #86580f;
+  --info: #2e6172;
+  --focus: #0b6b4f;
+  --selection: #dce8cc;
+
+  --btn-primary-bg: #0b5c46;
+  --btn-primary-text: #fcf9f2;
+  --btn-primary-hover: #084a38;
+  --btn-secondary-bg: transparent;
+  --btn-secondary-border: #c9bda6;
+  --btn-secondary-hover: rgba(23, 37, 31, 0.06);
+
+  --sidebar-bg: #10241d;
+  --sidebar-text: #f1eadb;
+  --sidebar-muted: #a9b7ac;
+  --sidebar-hover: rgba(255, 255, 255, 0.06);
+  --sidebar-active: #1b342a;
+  --sidebar-line: rgba(241, 234, 219, 0.14);
+  --sidebar-brand-bg: #f1eadb;
+  --sidebar-brand-ink: #10241d;
+
+  --hero-bg: #122a21;
+  --hero-bg-2: #173429;
+  --hero-text: #f5efe1;
+  --hero-muted: #b8c6ba;
+  --hero-line: rgba(245, 239, 225, 0.16);
+  --hero-accent: #e7b563;
+
+  --stamp: #d99b38;
+  --backdrop: rgba(14, 26, 21, 0.57);
+  --tooltip-bg: #17251f;
+  --tooltip-text: #fcf9f2;
+  --toast-error-icon: #ffb199;
+  --toast-success-icon: #a9e8c6;
+
+  --shadow-color: 23, 37, 31;
+  --shadow-card: 0 1px 2px rgba(var(--shadow-color), 0.04), 0 16px 36px -28px rgba(var(--shadow-color), 0.24);
+  --shadow-float: 0 24px 60px -20px rgba(var(--shadow-color), 0.32), 0 2px 8px rgba(var(--shadow-color), 0.08);
+  --shadow-hero: 0 24px 50px -30px rgba(18, 42, 33, 0.55);
+}
+
+[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #0f1814;
+  --bg-deep: #0a110e;
+  --surface: #16231e;
+  --surface-2: #1b2b24;
+  --surface-3: #21342c;
+  --ink: #f2ebdd;
+  --ink-2: #d6ded4;
+  --muted: #a2b3a8;
+  --muted-2: #899c90;
+  --line: #2a3a32;
+  --line-soft: rgba(242, 235, 221, 0.08);
+  --line-strong: #3a4d43;
+
+  --emerald: #6fc7a4;
+  --emerald-hover: #8ad8b8;
+  --emerald-soft: rgba(111, 199, 164, 0.12);
+  --marigold: #e3b25f;
+  --marigold-soft: rgba(227, 178, 95, 0.13);
+  --gold-ink: #e5b25f;
+  --terra: #f09279;
+  --terra-soft: rgba(240, 146, 121, 0.14);
+  --positive: #77cfa9;
+  --negative: #f09279;
+  --warning: #e5b25f;
+  --info: #83bdd0;
+  --focus: #8ed8b8;
+  --selection: #274438;
+
+  --btn-primary-bg: #e3b25f;
+  --btn-primary-text: #14201b;
+  --btn-primary-hover: #efc375;
+  --btn-secondary-bg: transparent;
+  --btn-secondary-border: #3a4d43;
+  --btn-secondary-hover: rgba(242, 235, 221, 0.07);
+
+  --sidebar-bg: #0a110e;
+  --sidebar-text: #f1eadb;
+  --sidebar-muted: #9caaa0;
+  --sidebar-hover: rgba(255, 255, 255, 0.05);
+  --sidebar-active: #17291f;
+  --sidebar-line: rgba(241, 234, 219, 0.12);
+  --sidebar-brand-bg: #f1eadb;
+  --sidebar-brand-ink: #10241d;
+
+  --hero-bg: #183126;
+  --hero-bg-2: #1d3c2e;
+  --hero-text: #f5efe1;
+  --hero-muted: #bdc9bd;
+  --hero-line: rgba(245, 239, 225, 0.15);
+  --hero-accent: #e7b563;
+
+  --stamp: #e3b25f;
+  --backdrop: rgba(2, 8, 5, 0.7);
+  --tooltip-bg: #f2ebdd;
+  --tooltip-text: #17251f;
+  --toast-error-icon: #9c3322;
+  --toast-success-icon: #0a5e45;
+
+  --shadow-color: 0, 0, 0;
+  --shadow-card: 0 1px 1px rgba(0, 0, 0, 0.2), 0 18px 40px -30px rgba(0, 0, 0, 0.7);
+  --shadow-float: 0 24px 60px -18px rgba(0, 0, 0, 0.7), 0 2px 8px rgba(0, 0, 0, 0.4);
+  --shadow-hero: 0 24px 50px -30px rgba(0, 0, 0, 0.75);
+}
