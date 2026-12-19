@@ -93,12 +93,12 @@ before a release; nothing here is professional advice.
   Expenses/charges are deductible against business income.
 - **Turnover for F&O** (tax-audit context): ICAI guidance = sum of absolute
   profits + sum of absolute losses + premium received on sale of options + …
-  OnesuQ's `tax/engine.py` already documents a conservative formula — keep its
-  numbers as reference and add a unit test before changing.
+  Encode a conservative formula in the engine and pin it with a unit test
+  before changing.
 - **Audit thresholds (s.44AB)** `[confirmed for thresholds, tbc for the 2025-Act
   section numbers]`: ₹1 crore turnover (₹10 crore if cash receipts/payments
   ≤ 5%). **Presumptive:** 44AD turnover ≤ ₹3 crore (≤5% cash);
-  44ADA gross receipts ≤ ₹75 L (≤5% cash) — OnesuQ uses ₹3 Cr for 44AD.
+  44ADA gross receipts ≤ ₹75 L (≤5% cash).
 
 ## 4. Set-off & carry-forward (v1 must encode)
 
@@ -125,17 +125,17 @@ against the 2025 Act's renumbered sections `[tbc]`.)
 
 | Source | What we take | How in v1 |
 | --- | --- | --- |
-| **OnesuQ `tax/` export** — `data/tax/itr_<fy>.json` + normalized legs | F&O + equity classification, FIFO round trips, charges, turnover, regime estimates | direct import (JSON) |
-| **Broker tradebook CSV** (Zerodha style; aliases in `onesuq/tax/tradebook.py`: symbol/tradingsymbol, trade_date/order_execution_time, trade_type/side, quantity, price, segment, series, expiry, strike, option_type, charges) | Real trades → our engine computes FIFO | upload + adapter |
+| **Trade report JSON** — exported by the owner's trading tool (`itr_<fy>.json`) + normalized legs | F&O + equity classification, FIFO round trips, charges, turnover, regime estimates | direct import (JSON) |
+| **Broker tradebook CSV** (Zerodha style; aliases: symbol/tradingsymbol, trade_date/order_execution_time, trade_type/side, quantity, price, segment, series, expiry, strike, option_type, charges) | Real trades → our engine computes FIFO | upload + adapter |
 | **Form 130 / Form 16** | salary, exemptions, deductions claimed by employer, TDS | manual fields v1 (no PDF parse) |
 | **AIS / TIS (AY 2026-27)** and **Form 168 (TY 2026-27)** | totals for reconciliation (salary, interest, dividend, TDS, TCS) | user enters totals; checklist compares `[v1 manual totals]` |
 | **Manual entries** | house property, other income, deductions, TDS/advance challans | forms |
 | **Google Sheet** (user-owned) | durable mirror + readable tabs | Apps Script bridge |
 
-> **Safeguard to encode:** OnesuQ **paper-trading** ledger (`data/paper/`) is
-> simulated and must **not** be filed as real income. Only real broker
-> tradebooks / real P&L enter a return; paper results may only appear in a
-> clearly marked "what-if" scenario.
+> **Safeguard to encode:** a **paper-trading / simulated** ledger must **not**
+> be filed as real income. Only real broker tradebooks / real P&L enter a
+> return; paper results may only appear in a clearly marked "what-if"
+> scenario.
 
 ## 7. Open verification list (do before shipping a year's rules)
 
@@ -162,5 +162,5 @@ against the 2025 Act's renumbered sections `[tbc]`.)
 - TaxCare guides (`taxcare.in/guides/old-vs-new-tax-regime`, `taxcare.in/pricing`,
   `/file-itr`) — note TaxCare itself labels FY 2026-27 rate carry-forward as
   provisional pending Finance Act 2026.
-- **OnesuQ source:** `onesuq/tax/{itr,fy,engine,report,tradebook,models}.py`,
-  `onesuq/tests/fixtures/tax/zerodha_tradebook_sample.csv`.
+- Zerodha-style tradebook column aliases and a public sample tradebook kept as
+  a test fixture.

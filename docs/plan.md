@@ -14,7 +14,8 @@ gate.
 - No phase ships with a failing test or an unlabelled tax number.
 - Every rule value lives in `rules/ty-*.json`; every rule has a golden test.
 - Never commit real user data, PAN, Sheet URLs/tokens, or the owner's real
-  OnesuQ ledgers. Fixtures are synthetic or the public sample tradebook.
+  trading ledgers/reports. Fixtures are synthetic or the public sample
+  tradebook.
 
 ## Phase 0 — Research & docs (DONE)
 
@@ -37,16 +38,15 @@ Gate: app shell opens from `python3 -m http.server`; money + state tests green
 (incl. invalid JSON import, snapshot restore, secret not in backup); reviewer
 approves scaffold.
 
-## Phase 2 — Tax engine (pure JS) + parity oracle
+## Phase 2 — Tax engine (pure JS) + golden fixtures
 
 | Task | Detail |
 | --- | --- |
-| Oracle fixtures | Run `python3 -m tax --export` / `--json` on synthetic tradebooks in OnesuQ and save `tests/fixtures/onesuq/*.json`; record exact CLI command + commit hash |
-| OnesuQ tests (if user approves) | Add `tests/test_tax.py` (pytest) to OnesuQ first so the oracle itself is pinned: FIFO/classification, slab/rebate/cess, regime compare |
+| Golden fixtures | Author synthetic trade reports (`tests/fixtures/golden/*.json`) and hand-computed boundary vectors; record the source fixture and derivation for each |
 | JS modules | `tax/{slabs,rebate,surcharge,capital-gains,business,setoff,compute,advance-tax,trace}.js` — pure functions, no DOM/IO/clock |
 | FIFO round-trips | intraday (same session day) → speculative; equity delivery → STCG/LTCG by 12-month holding; F&O non-speculative (key symbol+expiry+strike+type); open lots; charges attach; turnover |
 | Compute | Order per `architecture.md §4`: heads → set-off → deductions (old only) → GTI → slabs → special rates → rebate (marginal relief, slab tax only) → surcharge (+marginal relief) → cess → net payable/refund; old vs new recommendation + saving; trace nodes |
-| Parity harness | `node --test` asserts JS result vs OnesuQ fixture for every money field within ₹1 |
+| Parity harness | `node --test` asserts JS result vs golden fixtures and hand-computed vectors for every money field within ₹1 |
 
 Gate: parity + boundary goldens in `docs/qa.md §3` pass; every trace node
 present; reviewer signs off. No UI work needed for this phase.
@@ -55,11 +55,11 @@ present; reviewer signs off. No UI work needed for this phase.
 
 | Task | Detail |
 | --- | --- |
-| `import/normalize.js` | alias table (same as `onesuq/tax/tradebook.py`), date formats `DD-MM-YYYY` / ISO / `YYYY-MM-DD HH:MM:SS`, side/segment/option inference basics, FY filter |
+| `import/normalize.js` | broker alias table, date formats `DD-MM-YYYY` / ISO / `YYYY-MM-DD HH:MM:SS`, side/segment/option inference basics, FY filter |
 | `import/tradebook.js` | CSV parser (quoted fields, UTF-8 BOM, CRLF), 5 MB / 50k row caps, dedupe by `trade_id`, import log (imported/skipped/errors), doesn't silently merge with existing data (snapshot first) |
-| `import/onesuq-report.js` | Read `itr_<fy>.json` (`TaxReport.to_dict` + `schedule_hint`), validate shape, show summary + parity vs JS engine, keep raw for trace |
-| Paper guard | Reject/flag imports matching paper-ledger markers (`~250 MB` no — markers: path/name containing `paper`, `state.json`, rows from `data/paper/trades.csv` lacking broker ids) with simulation notice (FR-25) |
-| Tests | Synthetic CSV fixtures: clean Zerodha sample, duplicate ids, sell-before-buy, open lot, boundary dates (31 Mar / 1 Apr), malformed rows, oversized file, paper ledger, OnesuQ report |
+| `import/trade-report.js` | Read trade report JSON (`itr_<fy>.json`), validate shape (incl. schedule hints), show summary + parity vs JS engine, keep raw for trace |
+| Paper guard | Reject/flag imports matching simulated/paper-ledger markers (file name containing `paper`, `state.json`, rows lacking real broker ids) with simulation notice (FR-25) |
+| Tests | Synthetic CSV fixtures: clean Zerodha sample, duplicate ids, sell-before-buy, open lot, boundary dates (31 Mar / 1 Apr), malformed rows, oversized file, paper ledger, trade report JSON |
 
 Gate: all importer tests green; paper guard test proves rejection; no network.
 
@@ -116,7 +116,8 @@ deployment and confirms tabs.
 | Docs final | Update docs with as-built notes + remaining `tbc` tracker |
 
 Gate: qa regression suite green; reviewer + security-reviewer final pass;
-user accepts live URL and runs one full trial with their real OnesuQ file.
+user accepts live URL and runs one full trial with their real trade report
+file.
 
 ## Explicitly later (not planned in v1)
 

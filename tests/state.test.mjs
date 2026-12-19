@@ -94,7 +94,7 @@ test("default state has both tax years, schemaVersion 1 and active 2026-27", () 
         source: "manual",
         imports: [],
         legs: [],
-        onesuqReport: null,
+        tradeReport: null,
         manual: {
           intradayPnl: null,
           fnoPnl: null,

@@ -1,16 +1,9 @@
 /* ============================================================
-   KarSaathi design tokens — warm paper, ink-green cover,
-   marigold seals, oversized serif figures, ruled ledger lines.
-   Values follow docs/design.md (ported palette + type scale).
+   KarSaathi design tokens — neutral financial-report UI.
+   White/grey surfaces, slate ink, one blue accent; green, red
+   and amber are reserved for semantic figures and status.
    ============================================================ */
 
-@font-face {
-  font-family: "Fraunces";
-  src: url("../fonts/fraunces-latin.woff2") format("woff2");
-  font-weight: 300 700;
-  font-style: normal;
-  font-display: swap;
-}
 @font-face {
   font-family: "Hanken Grotesk";
   src: url("../fonts/hanken-grotesk-latin.woff2") format("woff2");
@@ -41,14 +34,14 @@
 }
 
 :root {
-  --font-display: "Fraunces", "Iowan Old Style", Georgia, serif;
+  --font-display: "Hanken Grotesk", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
   --font-sans: "Hanken Grotesk", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
   --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
 
-  --text-display: clamp(2.7rem, 5.4vw, 4.25rem);
-  --text-h1: clamp(1.9rem, 3.4vw, 2.55rem);
-  --text-h2: 1.45rem;
-  --text-h3: 1.125rem;
+  --text-display: clamp(2.2rem, 4.4vw, 3.3rem);
+  --text-h1: clamp(1.75rem, 3vw, 2.25rem);
+  --text-h2: 1.2rem;
+  --text-h3: 1rem;
   --text-body-lg: 1.0625rem;
   --text-body: 1rem;
   --text-sm: 0.875rem;
@@ -68,9 +61,9 @@
 
   --radius-xs: 4px;
   --radius-sm: 8px;
-  --radius-md: 12px;
-  --radius-lg: 18px;
-  --radius-xl: 26px;
+  --radius-md: 10px;
+  --radius-lg: 12px;
+  --radius-xl: 12px;
   --radius-pill: 999px;
 
   --motion-fast: 160ms;
@@ -88,132 +81,132 @@
 :root,
 [data-theme="light"] {
   color-scheme: light;
-  --bg: #f5f0e4;
-  --bg-deep: #ece4d3;
-  --surface: #fcf9f2;
-  --surface-2: #f2ebdc;
-  --surface-3: #e9dfcc;
-  --ink: #17251f;
-  --ink-2: #34463c;
-  --muted: #56675c;
-  --muted-2: #5f7066;
-  --line: #dcd2bf;
-  --line-soft: rgba(23, 37, 31, 0.09);
-  --line-strong: #c9bda6;
+  --bg: #f7f8fa;
+  --bg-deep: #eef1f5;
+  --surface: #ffffff;
+  --surface-2: #f4f6f9;
+  --surface-3: #e9edf3;
+  --ink: #1a1b21;
+  --ink-2: #45464f;
+  --muted: #667085;
+  --muted-2: #5a6573;
+  --line: #e3e7ee;
+  --line-soft: rgba(26, 27, 33, 0.07);
+  --line-strong: #cfd6e0;
 
-  --emerald: #0b5c46;
-  --emerald-hover: #084a38;
-  --emerald-soft: #e3ece3;
-  --marigold: #d99b38;
-  --marigold-soft: #f6ead1;
-  --gold-ink: #86580f;
-  --terra: #b44b36;
-  --terra-soft: #f5e3dd;
-  --positive: #0b6b4f;
-  --negative: #a9422f;
-  --warning: #86580f;
-  --info: #2e6172;
-  --focus: #0b6b4f;
-  --selection: #dce8cc;
+  --accent: #0067d6;
+  --accent-hover: #0056b3;
+  --accent-soft: #e8f2ff;
+  --accent-ink: #ffffff;
+  --positive: #0f7a4d;
+  --positive-soft: #e7f6ee;
+  --negative: #b42318;
+  --negative-soft: #fdecea;
+  --warning: #b25e09;
+  --warning-soft: #fff4e5;
+  --info: #0067d6;
+  --focus: #0b63ce;
+  --selection: #d8eaff;
 
-  --btn-primary-bg: #0b5c46;
-  --btn-primary-text: #fcf9f2;
-  --btn-primary-hover: #084a38;
-  --btn-secondary-bg: transparent;
-  --btn-secondary-border: #c9bda6;
-  --btn-secondary-hover: rgba(23, 37, 31, 0.06);
+  --btn-primary-bg: var(--accent);
+  --btn-primary-text: var(--accent-ink);
+  --btn-primary-hover: var(--accent-hover);
+  --btn-secondary-bg: var(--surface);
+  --btn-secondary-border: var(--line-strong);
+  --btn-secondary-hover: var(--surface-2);
 
-  --sidebar-bg: #10241d;
-  --sidebar-text: #f1eadb;
-  --sidebar-muted: #a9b7ac;
-  --sidebar-hover: rgba(255, 255, 255, 0.06);
-  --sidebar-active: #1b342a;
-  --sidebar-line: rgba(241, 234, 219, 0.14);
-  --sidebar-brand-bg: #f1eadb;
-  --sidebar-brand-ink: #10241d;
+  --sidebar-bg: #ffffff;
+  --sidebar-text: #1a1b21;
+  --sidebar-muted: #667085;
+  --sidebar-hover: #f4f6f9;
+  --sidebar-active: #e8f2ff;
+  --sidebar-line: #e3e7ee;
 
-  --hero-bg: #122a21;
-  --hero-bg-2: #173429;
-  --hero-text: #f5efe1;
-  --hero-muted: #b8c6ba;
-  --hero-line: rgba(245, 239, 225, 0.16);
-  --hero-accent: #e7b563;
+  --backdrop: rgba(15, 17, 21, 0.52);
+  --tooltip-bg: #1a1b21;
+  --tooltip-text: #ffffff;
+  --toast-error-icon: #ffb4a8;
+  --toast-success-icon: #8ce6b8;
 
-  --stamp: #d99b38;
-  --backdrop: rgba(14, 26, 21, 0.57);
-  --tooltip-bg: #17251f;
-  --tooltip-text: #fcf9f2;
-  --toast-error-icon: #ffb199;
-  --toast-success-icon: #a9e8c6;
-
-  --shadow-color: 23, 37, 31;
-  --shadow-card: 0 1px 2px rgba(var(--shadow-color), 0.04), 0 16px 36px -28px rgba(var(--shadow-color), 0.24);
-  --shadow-float: 0 24px 60px -20px rgba(var(--shadow-color), 0.32), 0 2px 8px rgba(var(--shadow-color), 0.08);
-  --shadow-hero: 0 24px 50px -30px rgba(18, 42, 33, 0.55);
+  --shadow-color: 16, 24, 40;
+  --shadow-card: 0 1px 2px rgba(16, 24, 40, 0.06), 0 6px 18px rgba(16, 24, 40, 0.05);
+  --shadow-float: 0 16px 40px -16px rgba(16, 24, 40, 0.18), 0 2px 6px rgba(16, 24, 40, 0.06);
+  --shadow-hero: var(--shadow-card);
 }
 
 [data-theme="dark"] {
   color-scheme: dark;
-  --bg: #0f1814;
-  --bg-deep: #0a110e;
-  --surface: #16231e;
-  --surface-2: #1b2b24;
-  --surface-3: #21342c;
-  --ink: #f2ebdd;
-  --ink-2: #d6ded4;
-  --muted: #a2b3a8;
-  --muted-2: #899c90;
-  --line: #2a3a32;
-  --line-soft: rgba(242, 235, 221, 0.08);
-  --line-strong: #3a4d43;
+  --bg: #0f1115;
+  --bg-deep: #0b0d11;
+  --surface: #161a20;
+  --surface-2: #1c222b;
+  --surface-3: #242c37;
+  --ink: #f2f4f7;
+  --ink-2: #cbd2dc;
+  --muted: #98a2b3;
+  --muted-2: #8e99aa;
+  --line: #2a323d;
+  --line-soft: rgba(242, 244, 247, 0.07);
+  --line-strong: #3a4553;
 
-  --emerald: #6fc7a4;
-  --emerald-hover: #8ad8b8;
-  --emerald-soft: rgba(111, 199, 164, 0.12);
-  --marigold: #e3b25f;
-  --marigold-soft: rgba(227, 178, 95, 0.13);
-  --gold-ink: #e5b25f;
-  --terra: #f09279;
-  --terra-soft: rgba(240, 146, 121, 0.14);
-  --positive: #77cfa9;
-  --negative: #f09279;
-  --warning: #e5b25f;
-  --info: #83bdd0;
-  --focus: #8ed8b8;
-  --selection: #274438;
+  --accent: #5aa9ff;
+  --accent-hover: #7bb8ff;
+  --accent-soft: rgba(90, 169, 255, 0.14);
+  --accent-ink: #0b1220;
+  --positive: #5fd39c;
+  --positive-soft: rgba(95, 211, 156, 0.14);
+  --negative: #ff8a7a;
+  --negative-soft: rgba(255, 138, 122, 0.14);
+  --warning: #f0b45a;
+  --warning-soft: rgba(240, 180, 90, 0.14);
+  --info: #5aa9ff;
+  --focus: #7bb8ff;
+  --selection: rgba(90, 169, 255, 0.28);
 
-  --btn-primary-bg: #e3b25f;
-  --btn-primary-text: #14201b;
-  --btn-primary-hover: #efc375;
-  --btn-secondary-bg: transparent;
-  --btn-secondary-border: #3a4d43;
-  --btn-secondary-hover: rgba(242, 235, 221, 0.07);
+  --btn-primary-bg: var(--accent);
+  --btn-primary-text: var(--accent-ink);
+  --btn-primary-hover: var(--accent-hover);
+  --btn-secondary-bg: var(--surface);
+  --btn-secondary-border: var(--line-strong);
+  --btn-secondary-hover: var(--surface-2);
 
-  --sidebar-bg: #0a110e;
-  --sidebar-text: #f1eadb;
-  --sidebar-muted: #9caaa0;
+  --sidebar-bg: #11151b;
+  --sidebar-text: #f2f4f7;
+  --sidebar-muted: #98a2b3;
   --sidebar-hover: rgba(255, 255, 255, 0.05);
-  --sidebar-active: #17291f;
-  --sidebar-line: rgba(241, 234, 219, 0.12);
-  --sidebar-brand-bg: #f1eadb;
-  --sidebar-brand-ink: #10241d;
+  --sidebar-active: rgba(90, 169, 255, 0.14);
+  --sidebar-line: #2a323d;
 
-  --hero-bg: #183126;
-  --hero-bg-2: #1d3c2e;
-  --hero-text: #f5efe1;
-  --hero-muted: #bdc9bd;
-  --hero-line: rgba(245, 239, 225, 0.15);
-  --hero-accent: #e7b563;
-
-  --stamp: #e3b25f;
-  --backdrop: rgba(2, 8, 5, 0.7);
-  --tooltip-bg: #f2ebdd;
-  --tooltip-text: #17251f;
-  --toast-error-icon: #9c3322;
-  --toast-success-icon: #0a5e45;
+  --backdrop: rgba(0, 0, 0, 0.68);
+  --tooltip-bg: #f2f4f7;
+  --tooltip-text: #0f1115;
+  --toast-error-icon: #b42318;
+  --toast-success-icon: #0f7a4d;
 
   --shadow-color: 0, 0, 0;
-  --shadow-card: 0 1px 1px rgba(0, 0, 0, 0.2), 0 18px 40px -30px rgba(0, 0, 0, 0.7);
-  --shadow-float: 0 24px 60px -18px rgba(0, 0, 0, 0.7), 0 2px 8px rgba(0, 0, 0, 0.4);
-  --shadow-hero: 0 24px 50px -30px rgba(0, 0, 0, 0.75);
+  --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.35), 0 6px 18px rgba(0, 0, 0, 0.22);
+  --shadow-float: 0 18px 44px -14px rgba(0, 0, 0, 0.62), 0 2px 8px rgba(0, 0, 0, 0.35);
+  --shadow-hero: var(--shadow-card);
+}
+
+/* Legacy token names kept as aliases into the neutral/blue palette. */
+:root {
+  --paper: var(--bg);
+  --emerald: var(--accent);
+  --emerald-hover: var(--accent-hover);
+  --emerald-soft: var(--accent-soft);
+  --marigold: var(--accent);
+  --marigold-soft: var(--accent-soft);
+  --gold-ink: var(--accent);
+  --terra: var(--negative);
+  --terra-soft: var(--negative-soft);
+  --stamp: var(--accent);
+  --hero-bg: var(--surface);
+  --hero-bg-2: var(--surface);
+  --hero-text: var(--ink);
+  --hero-muted: var(--muted);
+  --hero-line: var(--line);
+  --hero-accent: var(--accent);
+  --sidebar-brand-bg: var(--surface);
+  --sidebar-brand-ink: var(--ink);
 }

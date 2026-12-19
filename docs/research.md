@@ -197,7 +197,7 @@ versioned tax rules. We do not need partners, SDKs, affiliates or OAuth.
 | Paid DIY | ₹999/₹1,499 | limited | ₹699–₹2,999 | ₹678–₹1,787 | ₹49–₹1,499 | n/a (own use) |
 | Expert-assisted | ₹2,499–₹5,999+ | ₹2,499–₹6,199 (+Luxe) | ₹999–₹9,999/yr | ₹2,314–₹12,704 | expert add-on | no (export to CA) |
 | Auto-fetch from ITD portal (AIS/26AS/168) | Yes | Yes | Yes | Yes | Yes | **No — paste/enter totals (v1)** |
-| Broker/“app connections” | Yes (1/3/∞ by plan) | 80+ | Yes | 20+ | broker statement upload | **OnesuQ export + tradebook CSV** |
+| Broker/“app connections” | Yes (1/3/∞ by plan) | 80+ | Yes | 20+ | broker statement upload | **Trade report JSON + tradebook CSV** |
 | Regime comparison | Yes | Yes | Yes | Yes | Yes | **Yes** |
 | Review / mismatch engine | partial | Yes (AI+expert) | mismatch alerts | CA review | Yes (automated) | **Yes (checklist RC-01…)** |
 | Loss harvesting / set-off | Yes / automatic | Yes | Yes | CA does | — | **Set-off & carry-forward calc** |
@@ -214,8 +214,9 @@ Borrow (cheap, high value):
 
 1. **Regime compare is table stakes** — show old vs new side by side, with the
    saving number as the hero.
-2. **Import beats typing** — OnesuQ's tradebook/tax output is our unique
-   "app connection"; no competitor has the user's algo ledger.
+2. **Import beats typing** — importing the owner's trade report JSON and broker
+   tradebooks is our unique "app connection"; no competitor has the user's own
+   trading ledger.
 3. **A review/mismatch pass before export** is the trust moment (TaxCare, ClearTax
    both sell it). Our deterministic checklist can cover the common errors.
 4. **"Nothing is filed until you approve"** — we go further: nothing is filed

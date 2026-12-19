@@ -1,8 +1,6 @@
 # QA — test strategy, fixtures, golden cases
 
-Runner: `node --test` from the repo root (zero dependencies, ESM `.mjs`; Node 24 does not accept a bare directory arg). Python side of
-the oracle: `pytest tests/test_tax.py` inside a OnesuQ checkout (only if the
-user approves adding that file there). No browser/CDP runner exists on this
+Runner: `node --test` from the repo root (zero dependencies, ESM `.mjs`; Node 24 does not accept a bare directory arg). No browser/CDP runner exists on this
 Termux device; UI is covered by pure-logic tests + a short manual phone-browser
 smoke checklist at phase gates.
 
@@ -13,7 +11,7 @@ smoke checklist at phase gates.
 | Money | paise math, parsing/formatting `₹12,34,567`, rejects floats/non-finite, Indian grouping | `money.test.mjs` |
 | Rules data | both rules files load, shape valid, all `tbc` flagged, no hard-coded rates in JS | `rules.test.mjs` |
 | Engine units | slabs, rebate + marginal relief, surcharge + marginal relief, cess, special-rate, FIFO, heads, set-off, advance schedule | per-module `*.test.mjs` |
-| Parity | JS compute vs OnesuQ `itr_<fy>.json` for synthetic fixture cases, every money field ≤ ₹1 | `parity.test.mjs` |
+| Golden/reference vectors | JS compute vs golden fixture `itr_<fy>.json` for synthetic cases, every money field ≤ ₹1 | `parity.test.mjs` |
 | Importers | CSV variants, aliases, dates, FY filter, dedupe, limits, paper guard, report JSON shape | `import.test.mjs` |
 | Review | RC-01…RC-20 each positive + negative | `review.test.mjs` |
 | Recommender | ITR-1/2/3/4 boundaries | `recommend.test.mjs` |
@@ -23,17 +21,16 @@ smoke checklist at phase gates.
 
 ## 2. Fixtures (`tests/fixtures/`)
 
-- `tradebook/zerodha_sample.csv` — copy of
-  `onesuq/tests/fixtures/tax/zerodha_tradebook_sample.csv` (2 rows: F&O BUY
-  01-04-2026, SELL 10-04-2026).
+- `tradebook/zerodha_sample.csv` — public Zerodha-style sample (2 rows: F&O
+  BUY 01-04-2026, SELL 10-04-2026).
 - Synthetic broker CSVs (we author): equity delivery STCG (≤12 months), LTCG
   (>12 months), same-day intraday, F&O multiple contracts/expiries, option
   sell-before-buy, open lot, duplicate `trade_id`, FY-boundary dates (31 Mar /
   1 Apr across 2025-26 → 2026-27), charges present/absent, alternative alias
   headers, UTF-8 BOM + CRLF, malformed rows (bad qty/price/date).
-- `onesuq/itr_report_<fy>.json` — generated **synthetic** outputs from
-  `python3 -m tax --export` in a temp OnesuQ data dir (never the owner's real
-  ledgers); record generator command + OnesuQ commit in `tests/fixtures/onesuq/README.md`.
+- `golden/itr_report_<fy>.json` — **synthetic** trade report exports (never
+  the owner's real reports); record the source fixture + derivation in
+  `tests/fixtures/golden/README.md`.
 - Paper-ledger negative fixtures: `paper/state.json`, paper-style `trades.csv`
   (`net_pnl,mae,mfe` columns) → must be rejected.
 - State fixtures: empty v1 state, populated state, old `schemaVersion`,
@@ -101,7 +98,7 @@ Each is a separate test with the literal expected numbers and a comment/derivati
 | G-31 | Intraday buy+sell same symbol same date | speculative; not netted with delivery |
 | G-32 | NO trades / only open lots | heads 0, open lots listed, no error |
 | G-33 | Sell before buy (unmatched) | reported as error/unmatched, never negative qty |
-| G-34 | Charges on both legs | net P&L = gross − buy charges − sell charges (match OnesuQ `_trip_charges`) |
+| G-34 | Charges on both legs | net P&L = gross − buy charges − sell charges (booked against both legs) |
 
 ### 3.6 Advance tax
 
@@ -110,11 +107,11 @@ Each is a separate test with the literal expected numbers and a comment/derivati
 | G-35 | Liability after TDS ≥ ₹10,000 | four instalments 15/45/75/100% on the rules dates; cumulative paid mapped to each date |
 | G-36 | Liability after TDS ₹9,999 | no advance schedule required (info only) |
 
-### 3.7 Parity (OnesuQ vs JS)
+### 3.7 Golden/reference vectors
 
 | # | Fixture | Expect |
 | --- | --- | --- |
-| P-01 | Zerodha sample CSV through OnesuQ (`import` + `--export`) | JS CSV import → compute matches `onesuqReport` heads, capital gains, estimates, advance, recommended, itr_form within ₹1 |
+| P-01 | Public Zerodha-style sample CSV | JS CSV import → compute matches `tradeReport` heads, capital gains, estimates, advance, recommended, itr_form within ₹1 |
 | P-02 | Synthetic multi-head CSV (equity STCG + LTCG + intraday + F&O + charges) | same |
 | P-03 | Synthetic equity-only LTCG > ₹1.25 L | same |
 | P-04 | Empty tradebook / salary-only profile | same |
@@ -149,10 +146,5 @@ edit.
 node --test
 python3 -m http.server 8000          # manual smoke, no build step
 
-# oracle generation (inside a OnesuQ checkout; synthetic data dir)
-python3 -m tax --fy 2026-27 --export # writes data/tax/itr_2026-27.json
-python3 -m tax --json --fy 2026-27   # machine-readable report
-
-# OnesuQ tax tests (only if user approves adding tests there)
-pytest tests/test_tax.py
+# golden fixtures are committed CSV/JSON files — tests run with no external tool
 ```

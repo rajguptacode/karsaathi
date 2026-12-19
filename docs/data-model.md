@@ -52,11 +52,11 @@ AY 2026-27 / Act 1961; `"2026-27"` = TY 2026-27 / Act 2025).
         "selfAssessment": 0
       },
       "trades": {
-        "source": "onesuq-report",     // manual | tradebook | onesuq-report | mixed
-        "imports": [ { "id": "imp_1", "kind": "onesuq-report", "fileName": "itr_2026-27.json",
+        "source": "report",             // manual | tradebook | report | mixed
+        "imports": [ { "id": "imp_1", "kind": "trade-report", "fileName": "itr_2026-27.json",
                        "at": "2026-12-19T10:00:00Z", "rows": 412, "sha256": "…" } ],
-        "legs": [],                    // normalized legs (NORMALIZED_HEADERS) when imported from CSV
-        "onesuqReport": null,          // parsed itr_<fy>.json (TaxReport.to_dict + schedule_hint)
+        "legs": [],                    // normalized legs when imported from CSV
+        "tradeReport": null,           // parsed trade report JSON (for example itr_<fy>.json)
         "manual": {
           "intradayPnl": null, "fnoPnl": null, "fnoTurnover": null,
           "presumptive": { "enabled": false, "scheme": "44ADA", "receipts": null }
@@ -84,25 +84,25 @@ PAN. Only `settings.sheets.url`/`token` and the masked PAN are ever stored —
 raw PAN is never persisted.
 
 Import rules:
-- Importing legs/report **replaces** `trades.legs` / `trades.onesuqReport` for
+- Importing legs/report **replaces** `trades.legs` / `trades.tradeReport` for
   that year after a snapshot; duplicate `trade_id`s are reported, not silently
   merged.
-- Any import whose file looks like a paper-ledger export (path/name contains
-  `paper` or `state.json` rows without real broker identifiers) is **rejected**
-  with the simulation notice (FR-25).
+- Any import whose file looks like a simulated/paper-trading ledger (file name
+  contains `paper` or `state.json`, or rows without real broker identifiers)
+  is **rejected** with the simulation notice (FR-25).
 
 ## 2. Import contracts
 
-### 2.1 OnesuQ normalized legs (CSV, `data/tax/trades_normalized.csv`)
+### 2.1 Normalized legs (CSV)
 
-Header (copied from `onesuq/tax/tradebook.py`):
+Header:
 `trade_id, symbol, trade_date, side, quantity, price, segment, series, expiry, strike, option_type, charges`
 
 - `side` ∈ `BUY|SELL` (case-insensitive); `segment` e.g. `NSE`, `FNO`, `EQ`.
-- `trade_date`: `DD-MM-YYYY` or ISO (OnesuQ's sample fixture uses
-  `01-04-2026`); parser accepts `DD-MM-YYYY`, `YYYY-MM-DD`, and the
-  `order_execution_time` style (`YYYY-MM-DD HH:MM:SS`).
-- **Tradebook column aliases** (same as `tradebook.py::_ALIASES`):
+- `trade_date`: `DD-MM-YYYY` or ISO (the sample fixture uses `01-04-2026`);
+  parser accepts `DD-MM-YYYY`, `YYYY-MM-DD`, and the `order_execution_time`
+  style (`YYYY-MM-DD HH:MM:SS`).
+- **Tradebook column aliases**:
   `symbol←symbol,tradingsymbol,trading_symbol,scrip` ·
   `trade_date←trade_date,date,order_execution_time,execution_time` ·
   `side←trade_type,side,buy_sell,type` · `quantity←quantity,qty` ·
@@ -113,10 +113,10 @@ Header (copied from `onesuq/tax/tradebook.py`):
   `option_type←option_type,instrument_type,option` ·
   `charges←charges,total_charges,brokerage_charges`.
 
-### 2.2 OnesuQ ITR-ready report — `data/tax/itr_<fy>.json`
+### 2.2 Trade report JSON — `itr_<fy>.json`
 
-Written by `python3 -m tax --export` (`onesuq/tax/report.py::export_itr`).
-Shape = `TaxReport.to_dict()` + `schedule_hint`:
+Exported by the owner's trading tool (one file per financial year). Shape
+(normalized by the import adapter before saving):
 
 ```jsonc
 {
@@ -146,16 +146,12 @@ Shape = `TaxReport.to_dict()` + `schedule_hint`:
 }
 ```
 
-### 2.3 OnesuQ project files (read-only references)
+### 2.3 Paper/simulated ledger guard
 
-- `onesuq/data/tax/profile.json` — engine profile: `fy`, `cash_receipts_above_5pct`,
-  `advance_tax_paid: [amount…]`, plus whatever `estimate_tax` reads.
-- `onesuq/data/tax/trades_normalized.csv` — normalized legs (above).
-- `onesuq/data/paper/{state.json,equity.csv,trades.csv}` — **simulated paper
-  ledger; never filing data** (FR-25). Paper `trades.csv` columns include
-  `net_pnl`, `mae`, `mfe`.
-- `onesuq/tests/fixtures/tax/zerodha_tradebook_sample.csv` — Zerodha-style
-  sample used as a test fixture (copy into `tests/fixtures/`).
+- A simulated paper-trading export (for example `state.json` + `trades.csv`
+  with `net_pnl`, `mae`, `mfe`) is **not filing data** (FR-25).
+- The importer rejects or flags such files and never merges them into real
+  trade totals.
 
 ## 3. Rules data (`rules/ty-*.json`)
 
@@ -230,7 +226,7 @@ Shape = `TaxReport.to_dict()` + `schedule_hint`:
 
 // Finding (review.js)
 { "id": "RC-10", "severity": "high", "title": "Turnover above audit threshold",
-  "detail": "…", "fieldPath": "years.2026-27.trades.onesuqReport.turnover.fno", "actions": [] }
+  "detail": "…", "fieldPath": "years.2026-27.trades.tradeReport.turnover.fno", "actions": [] }
 
 // Trace node (trace.js)
 { "id": "t.rebate.new", "label": "Rebate u/s 156", "inputs": { "slabTax": 6000000, "totalIncome": 120000000 },

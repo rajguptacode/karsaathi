@@ -5,8 +5,7 @@
 - Dev environment is Termux on Android (no Docker, no browser automation);
   hosting should be free and boring.
 - Owner's existing patterns: static PWA on GitHub Pages + `localStorage` + own
-  Apps Script Google Sheets bridge (`dhan-money-tracker`); Python stdlib-only
-  tooling (`onesuq`).
+  Apps Script Google Sheets bridge (`dhan-money-tracker`).
 - Personal scale (one user, a few hundred to a few thousand trades a year) —
   no server, no database, no auth provider.
 - Trust is the product: numbers must be traceable, testable, and recomputable
@@ -18,7 +17,7 @@
 ```mermaid
 flowchart LR
   subgraph Sources
-    OQ["onesuq/tax export\nitr_<fy>.json + trades_normalized.csv"]
+    TR["Trade report JSON\nitr_<fy>.json + normalized legs"]
     TB["Broker tradebook CSV\n(Zerodha columns + aliases)"]
     MAN["Manual entry\nSalary/HP/Other/Deductions/TDS"]
   end
@@ -33,11 +32,10 @@ flowchart LR
     STATE <--> BRIDGE["sheets.js\n(optional, user URL+token)"]
   end
 
-  OQ --> IMP
+  TR --> IMP
   TB --> IMP
   BRIDGE <-->|"POST token + JSON"| GAS["User's own Google Apps Script\nCode.gs: push/pull/ping\nSpreadsheet created by script"]
-  ENG -. "parity vectors" .-> PY["onesuq/tax (Python oracle)\npython3 -m tax --json"]
-  PY -. "golden fixtures" .-> ENG
+  GOLD["Golden fixtures +\nhand-computed vectors"] -.-> ENG
 ```
 
 ## 3. Decisions (ADRs)
@@ -49,21 +47,20 @@ Same as `dhan-money-tracker`: `index.html`, `assets/js/*.js`, `sw.js`,
   diff-able, long-lived; the owner already knows the pattern.
 - Rejected: React/Vite/Next (build tooling on Termux + churn, no benefit at
   this scale); a Python web server (hosting/auth cost, breaks "data stays in
-  browser"); Pyodide/WASM (10 MB+ runtime to run the existing Python engine).
+  browser"); Pyodide/WASM (10 MB+ runtime to run a separate Python engine).
 
-### ADR-02 — OnesuQ `tax/` is the reference engine; a JS engine is the interactive one
-- `onesuq/tax` (stdlib Python, already in repo: `engine.py`, `itr.py`,
-  `tradebook.py`, `report.py`, `fy.py`, `charges.py`) stays the batch engine
-  for real broker tradebooks and the **oracle** for correctness.
-- The web app has a pure-JS engine so planning (edit a deduction, switch
-  regime) is instant and offline.
-- **Parity harness:** fixtures under `tests/fixtures/` include (a) OnesuQ
-  `python3 -m tax --json` outputs and (b) hand-computed boundary cases. Any
-  difference > ₹1 on any estimate field fails `node --test`.
-- **Gap found in OnesuQ:** `tax/` has **no tests** (`tests/` has none for
-  tax). Phase 2 adds golden tests there too (small, isolated change).
-- Both engines read the same **rules-as-data** numbers (`rules/ty-*.json`)
-  where feasible so a rate change is a one-file edit + test update.
+### ADR-02 — The pure-JS engine is the only runtime engine; golden fixtures pin correctness
+- The web app has one pure-JS engine so planning (edit a deduction, switch
+  regime) is instant and offline; nothing else computes tax at runtime.
+- **Correctness:** fixtures under `tests/fixtures/` pair hand-computed boundary
+  cases with golden trade reports (for example `itr_<fy>.json` exported by the
+  owner's trading tool). Any money field differing by more than ₹1 from a
+  golden fixture fails `node --test`; hand-computed vectors are asserted at
+  exact paise values.
+- Imported trade reports display their figures alongside the engine's and flag
+  parity mismatches above ₹1 (see ADR-07).
+- All rule values live in **rules-as-data** (`rules/ty-*.json`) so a rate
+  change is a one-file edit + test update.
 
 ### ADR-03 — Local-first state
 `localStorage`: `ks.state.v1` (current state), `ks.snapshots.v1` (max 4
@@ -98,13 +95,15 @@ every state document is scoped by `taxYear`.
   I/O, no `Date.now()` inside calculations; testable with `node --test`.
 - Rounding: follow statutory rounding (s.288A/288B nearest ₹10) once verified
   for the 2025 Act (`tbc` in rules); until then compute in paise and display
-  round-to-rupee for readability. Parity tolerance vs OnesuQ floats: ₹1.
+  round-to-rupee for readability. Parity tolerance against an imported
+  trade report: ₹1.
 
 ### ADR-07 — Import adapters normalise to one leg model
-Same field names as `onesuq/tax/tradebook.py` `NORMALIZED_HEADERS`
-(`trade_id, symbol, trade_date, side, quantity, price, segment, series, expiry,
-strike, option_type, charges`) and the same alias table. OnesuQ report import
-reads `data/tax/itr_<fy>.json` (`TaxReport.to_dict()` + `schedule_hint`).
+One normalized leg header: `trade_id, symbol, trade_date, side, quantity,
+price, segment, series, expiry, strike, option_type, charges`, with a broker
+column alias table (Zerodha-style headers and common variants). Trade report
+import reads a JSON export (for example `itr_<fy>.json`) from the owner's
+trading tool and keeps the raw file for trace.
 
 ### ADR-08 — No network, no analytics; explicit optional endpoint
 Runtime makes zero requests except when the user triggers Test/Push/Pull to
@@ -115,8 +114,9 @@ No remote fonts/scripts (fonts self-hosted from Dhan's assets).
 ### ADR-09 — Tests only with `node --test`
 No Jest/Vitest dependency. Engine, imports, review checks and state
 migrations are ESM modules importable from tests. Fixtures:
-`tests/fixtures/` (tradebook CSVs incl. `zerodha_tradebook_sample.csv` copied
-from OnesuQ, OnesuQ `itr_*.json` snapshots, boundary vectors).
+`tests/fixtures/` (synthetic tradebook CSVs incl. the public
+`zerodha_tradebook_sample.csv`, golden `itr_*.json` trade reports, boundary
+vectors).
 
 ### ADR-10 — We never file
 No portal automation, no ERI, no credential handling for the income-tax
@@ -137,7 +137,7 @@ Order of computation (each step records a trace node):
      others.
    - Capital gains: from FIFO round-trips — equity STCG (111A), equity LTCG
      (112A, aggregate > ₹1.25 L), other LTCG; delivery vs intraday by same-day
-     vs delivery classification (`delivery` head from OnesuQ).
+     vs delivery classification (`delivery` head from the trade report).
    - Business: intraday → speculative; F&O → non-speculative; or manual /
      presumptive (44AD/44ADA).
 2. **Set-off**: intra-head rules, inter-head (HP cap), then brought-forward
@@ -177,7 +177,7 @@ karsaathi/
       app.js  router.js  state.js  money.js  sheets.js
       tax/{slabs,rebate,surcharge,capital-gains,business,setoff,compute,
            form-recommender,advance-tax,review,trace}.js
-      import/{tradebook,onesuq-report,normalize}.js
+      import/{tradebook,trade-report,normalize}.js
       views/{dashboard,income,trades,deductions,taxes,compute,review,export,settings}.js
       ui/{components,format}.js
   rules/ty-2025-26.json  ty-2026-27.json
@@ -219,6 +219,6 @@ karsaathi/
 - No PDF parsing of Form 130/16.
 - Old-act section citations in UI hints; 2025-Act citations `tbc` until
   verified (rules carry `status`).
-- OnesuQ rounding is float-based; our parity tolerance is ₹1.
+- Parity against an imported trade report tolerates ₹1 per money field.
 - Marketing-site REA analysis does not imply product internals (see
   `research.md` limitations).

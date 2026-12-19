@@ -3,7 +3,8 @@
 ## 1. Who it's for
 
 **Primary (v1): the owner.** One Indian resident individual, salaried, who also
-trades F&O/equity through OnesuQ and brokers. Files their own return each year.
+trades F&O/equity through their trading tool and brokers. Files their own
+return each year.
 Wants the "Quicko feeling" — import, see both regimes, get checked, export —
 without an account, a server, or a subscription.
 
@@ -13,10 +14,11 @@ browser, matching what TaxCare calls family filing.
 ## 2. Problem
 
 - Tax prep today means copying numbers between Form 16/130, AIS/168, broker
-  P&Ls, OnesuQ output and a spreadsheet; mistakes are silent until a notice.
+  P&Ls, trade report output and a spreadsheet; mistakes are silent until a
+  notice.
 - Existing tools are either expert marketplaces (ClearTax, TaxBuddy, Tax2Win,
   TaxCare) or B2B2C platforms (Quicko) with accounts, uploads and lock-in.
-- The owner's trading P&L already exists as data (`onesuq/tax` output) — no
+- The owner's trading P&L already exists as data (a JSON trade report) — no
   consumer tool can ingest it.
 
 ## 3. Principles
@@ -25,8 +27,8 @@ browser, matching what TaxCare calls family filing.
    analytics; optional copy to the user's own Google Sheet.
 2. **Estimate, not advice.** Every figure labelled; year tag visible on every
    screen (AY 2026-27 vs TY 2026-27).
-3. **Import over typing; typing over nothing.** OnesuQ export, tradebook CSV,
-   then manual entry with real labels (Form 130, Form 168).
+3. **Import over typing; typing over nothing.** Trade report JSON, tradebook
+   CSV, then manual entry with real labels (Form 130, Form 168).
 4. **The number is the hero, and the trace is the trust.** Any computed number
    can be opened to show inputs → rule → result.
 5. **Check before export.** The review checklist is part of the product, not
@@ -36,9 +38,10 @@ browser, matching what TaxCare calls family filing.
 
 ## 4. Core journeys
 
-**J1 — Import OnesuQ.** Settings → Import → pick `data/tax/itr_<fy>.json`
-(from `python3 -m tax --export`) → business/capital-gains summary, rounds and
-charges appear; engine re-computes and shows parity status.
+**J1 — Import a trade report.** Settings → Import → pick the trade report JSON
+(for example `itr_<fy>.json` exported by the owner's trading tool) →
+business/capital-gains summary, rounds and charges appear; engine re-computes
+and shows parity status.
 
 **J2 — Import real tradebook.** Upload broker CSV (Zerodha columns; aliases
 supported) → adapter normalises legs, filters the chosen FY → FIFO round-trips
@@ -74,9 +77,9 @@ Test → Push (writes readable tabs + hidden `_state`) / Pull (restore).
 | FR-04 | Salary form + auto standard deduction (₹75k/₹50k capped at salary) | P0 |
 | FR-05 | House property: rent received, municipal taxes, 30% std deduction, interest, co-owner share; loss cap ₹2 L | P0 |
 | FR-06 | Other sources: savings interest, FD/RD interest, dividend, other | P0 |
-| FR-07 | Tradebook CSV import: alias columns (same aliases as onesuq/tax/tradebook.py), FY filter, dedupe by trade_id | P0 |
+| FR-07 | Tradebook CSV import: common broker alias columns, FY filter, dedupe by trade_id | P0 |
 | FR-08 | FIFO round-trip engine: intraday (same session day), equity delivery (STCG/LTCG by 12-month holding), F&O (nonspec; contract key symbol+expiry+strike+type), charges attach | P0 |
-| FR-09 | OnesuQ report import (`itr_<fy>.json`): show engine numbers alongside, flag parity mismatch > ₹1 | P0 |
+| FR-09 | Trade report JSON import (`itr_<fy>.json`): show engine numbers alongside, flag parity mismatch > ₹1 | P0 |
 | FR-10 | Capital gains table: schedule-wise (STCG 111A, LTCG 112A with ₹1.25 L exemption, other LTCG) | P0 |
 | FR-11 | Business income: intraday speculative, F&O non-speculative, presumptive toggle (44AD/44ADA inputs) for manual use — unless FR-08 data exists | P1 |
 | FR-12 | Deductions section with caps & regime eligibility (old-only vs both) | P0 |
@@ -92,7 +95,7 @@ Test → Push (writes readable tabs + hidden `_state`) / Pull (restore).
 | FR-22 | Snapshots before destructive edits + up to 4 in-browser snapshots; JSON export/import | P0 |
 | FR-23 | Year-over-year: new tax year starts clean, prior year locked/archived in state | P1 |
 | FR-24 | AIS/168 total reconciliation: enter statement totals (salary, interest, TDS) and checklist diffs | P1 |
-| FR-25 | Paper-ledger guard: any import from `data/paper/` is rejected/flagged "simulation — not for filing" | P0 |
+| FR-25 | Paper-ledger guard: any import that looks like a simulated/paper ledger is rejected/flagged "simulation — not for filing" | P0 |
 
 ## 6. Review checklist (the trust feature)
 
@@ -142,12 +145,12 @@ depending on any paid API.
 
 ## 9. Success criteria
 
-- For TY 2026-27 and AY 2026-27 the engine reproduces OnesuQ `tax/` vectors
-  exactly on money values (to the paisa), and passes the golden cases in
-  `docs/qa.md`.
+- For TY 2026-27 and AY 2026-27 the engine matches golden fixtures and
+  hand-computed vectors exactly on money values (to the paisa), and passes the
+  golden cases in `docs/qa.md`.
 - A full working paper (salary + F&O + equity + deductions + TDS) can be
-  produced from OnesuQ export + manual salary in under 30 minutes without a
-  spreadsheet.
+  produced from a trade report import + manual salary in under 30 minutes
+  without a spreadsheet.
 - Every number on the compute screen is traceable to its inputs; every review
   finding links to the field.
 - App works offline after first load; state survives reload; JSON backup

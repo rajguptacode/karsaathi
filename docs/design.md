@@ -1,23 +1,21 @@
 # Design — look, feel, pages
 
-The design language is **inherited from `dhan-money-tracker`** so the two
-tools feel like one family: "a well-kept Indian passbook". KarSaathi adds the
-metaphor of a **tax file**: ruled paper lines, stamps for verified items,
-pencil marks for estimates.
+The design language is a **clean, neutral financial-report UI** (in the spirit
+of Quicko): white and light-grey surfaces, near-black slate text, one blue
+accent, quiet 1px borders. It exists to be read — numbers, tables and
+explanations — not to decorate. No paper texture, no green passbook branding,
+no stamps or ornaments; green/red/amber appear only as semantic signals
+(refund/payable, positive/negative, warnings and estimates).
 
-> Reuse the tokens, fonts and component conventions from
-> `dhan-money-tracker/DESIGN_SYSTEM.md` and `assets/css/` instead of inventing
-> a new system. Copy the CSS custom properties, not the code blindly, and keep
-> the same file conventions.
-
-## Principles (from Dhan, restated for tax)
+## Principles
 
 1. **The number is the hero.** Total tax / refund / regime saving in display
    type; controls secondary.
-2. **Calm, not corporate.** Paper surfaces, editorial headings, generous
-   whitespace — no dashboard neon, no "fintech blue".
-3. **One accent, used sparingly.** Marigold = selection/stamps/attention;
-   emerald = primary actions and money-in; terracotta = money-out/destructive.
+2. **Calm, not corporate.** Flat surfaces, clear hierarchy, generous
+   whitespace — dense enough for a report, never noisy.
+3. **One accent, used sparingly.** Blue for primary actions, selection, links
+   and focus. Green = refund/positive, red = payable/destructive, amber =
+   estimate/warning only.
 4. **Honest state.** Empty states say what will appear; every estimate says
    "estimate"; every imported number says where it came from.
 5. **Traceable numbers.** A derived figure carries a small "source" affordance
@@ -26,14 +24,24 @@ pencil marks for estimates.
    `prefers-reduced-motion` respected, tabular numerals everywhere money
    changes.
 
-## Tokens (reference only — take from Dhan)
+## Tokens (see `assets/css/tokens.css`)
 
-- Fonts: **Fraunces** (display/editorial), **Hanken Grotesk** (UI), **IBM Plex
-  Mono** (figures, labels, metadata). Self-hosted woff2.
-- Light: paper `#f5f0e4`, surface `#fcf9f2`, ink `#17251f`, emerald `#0b5c46`,
-  marigold `#d99b38`, terra `#b44b36`, positive `#0b6b4f`, negative `#a9422f`.
-- Dark: bg `#0f1814` (rest per Dhan's dark table).
+- Fonts: **Hanken Grotesk** (UI + headings, no serif display face) and
+  **IBM Plex Mono** (figures, labels, metadata). Self-hosted woff2.
+- Light: bg `#f7f8fa`, surface `#ffffff`, surface-2 `#f4f6f9`, ink `#1a1b21`,
+  ink-2 `#45464f`, muted `#667085`, line `#e3e7ee`, accent `#0067d6`,
+  positive `#0f7a4d`, negative `#b42318`, warning `#b25e09`, focus `#0b63ce`.
+  White sidebar with a 3px blue left indicator on the active item.
+- Dark: bg `#0f1115`, surface `#161a20`, surface-2 `#1c222b`, ink `#f2f4f7`,
+  ink-2 `#cbd2dc`, muted `#98a2b3`, line `#2a323d`, accent `#5aa9ff`,
+  positive `#5fd39c`, negative `#ff8a7a`, warning `#f0b45a`, focus `#7bb8ff`.
+  Near-black sidebar/bottom nav (`#11151b`).
+- Legacy tokens (`--paper`, `--emerald`, `--marigold`, `--terra`, `--stamp`,
+  `--hero-*`, etc.) remain only as aliases of the neutral palette; new CSS
+  should use the semantic names above.
 - Money: always tabular lining figures; Indian digit grouping (lakh/crore).
+- App icon (`assets/icons/icon.svg`): blue gradient square, white document,
+  blue ₹ mark.
 
 ## Information architecture
 
@@ -53,7 +61,7 @@ subtly to prevent year mix-ups.
   old-vs-new split bar with the saving figure.
 - Progress checklist of completeness (profile, income, trades, deductions,
   taxes paid, review) — each opens the section.
-- "What's imported" cards: OnesuQ export (fy, timestamp, parity ✓/✗), tradebook
+- "What's imported" cards: trade report (fy, timestamp, parity ✓/✗), tradebook
   (rows, year), Sheet status.
 - Findings count badge (High/Warn/Info).
 
@@ -77,7 +85,7 @@ subtly to prevent year mix-ups.
 - Each row shows a source badge: `AUTO` / `MANUAL` / `IMPORTED`.
 
 ### 4. Trades (capital gains + business)
-- Import card (dropzone for CSV; import OnesuQ report JSON).
+- Import card (dropzone for CSV; import trade report JSON).
 - Summary tiles: STCG (111A), LTCG (112A, with ₹1.25 L exemption meter),
   Intraday P&L (speculative), F&O P&L (non-speculative), charges, turnover.
 - Tabs: **Rounds** (contract/symbol, buy → sell, qty, days held, charge,
@@ -145,8 +153,8 @@ numbers may animate once on landing (count-up ≤400 ms) only when
 Plain, short, Hinglish-friendly English; avoid jargon without a gloss. Use
 "you" and "estimate". Examples:
 
-- Empty trades: "No trades yet. Import OnesuQ's `itr_2026-27.json` or a broker
-  tradebook CSV."
+- Empty trades: "No trades yet. Import a trade report JSON (for example
+  `itr_2026-27.json`) or a broker tradebook CSV."
 - Regime: "New regime saves you ₹12,500 this year."
 - Review: "80C is ₹1,80,000 — cap is ₹1,50,000. Reduce by ₹30,000 or it will be
   ignored."

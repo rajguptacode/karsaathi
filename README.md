@@ -2,7 +2,8 @@
 
 A personal, local-first income-tax workspace for India — a Quicko-style DIY tax
 site for **one person at a time**, built to sit on top of the owner's own data:
-OnesuQ trading output, broker tradebooks, and (optionally) Google Sheets as the
+trade report JSON exported by the owner's trading tool (for example
+`itr_<fy>.json`), broker tradebooks, and (optionally) Google Sheets as the
 durable copy.
 
 > **Status: Phase 1 live shell** — public repo + GitHub Pages at
@@ -23,8 +24,9 @@ Live preview: **https://rajguptacode.github.io/karsaathi/**
 
 ## What it will do (v1)
 
-1. Import real trades — OnesuQ tax export (`data/tax/itr_<fy>.json`) or a broker
-   tradebook CSV — and compute equity STCG/LTCG + F&O / intraday business income.
+1. Import real trades — a trade report JSON (for example `itr_<fy>.json`) or a
+   broker tradebook CSV — and compute equity STCG/LTCG + F&O / intraday business
+   income.
 2. Add salary (Form 130 / Form 16), house property, other income, deductions,
    TDS / advance tax by hand (no PDF OCR in v1).
 3. Compute tax under old and new regime for **AY 2026-27 (FY 2025-26)** and
@@ -50,23 +52,19 @@ expert marketplace, payments, OCR of PDFs.
 | [docs/research.md](docs/research.md) | Competitor research: Quicko, ClearTax, TaxBuddy, Tax2Win, TaxCare — features, pricing, UX patterns, what REA found in their shipped frontends, and Quicko's developer-API architecture. |
 | [docs/domain.md](docs/domain.md) | The tax rules we must encode (Tax Year 2026-27 / Act 2025, AY 2026-27 / Act 1961), form renames, rates, capital gains, set-off, advance tax, data sources. |
 | [docs/product.md](docs/product.md) | PRD: user, journeys, requirements (FR), review checks (RC), form recommender, success criteria. |
-| [docs/design.md](docs/design.md) | Look & feel (reuses the Dhan design language), pages, components, copy tone. |
-| [docs/architecture.md](docs/architecture.md) | System design, stack decisions, reuse of `onesuq/tax` as the reference engine, Google Sheets bridge, privacy/security. |
-| [docs/data-model.md](docs/data-model.md) | State schema v1, computed models, Sheet tabs, import contracts (OnesuQ, tradebook). |
+| [docs/design.md](docs/design.md) | Look & feel (clean neutral financial-report UI), pages, components, copy tone. |
+| [docs/architecture.md](docs/architecture.md) | System design, stack decisions, the pure-JS tax engine and its golden fixtures, Google Sheets bridge, privacy/security. |
+| [docs/data-model.md](docs/data-model.md) | State schema v1, computed models, Sheet tabs, import contracts (trade report, tradebook). |
 | [docs/plan.md](docs/plan.md) | Phased roadmap with tasks, acceptance criteria, and which subagent does what. |
 | [docs/qa.md](docs/qa.md) | Test strategy and the golden-case list for the tax engine. |
 | [docs/questions.md](docs/questions.md) | Open decisions that block or steer Phase 1 — with recommended defaults. |
 | [docs/risks.md](docs/risks.md) | Accuracy, regulatory, data-loss and privacy risks with mitigations. |
 
-## Related repos (read-only inputs)
+## Reference repo (read-only)
 
-- `rajguptacode/onesuq` — OnesuQ algo-trading platform (Python). Already ships
-  `tax/` (stdlib-only ITR-ready engine: tradebook import, FIFO matching, slabs,
-  regime compare, advance schedule, `python3 -m tax --export` →
-  `data/tax/itr_<fy>.json`). Paper ledger lives in `data/paper/`.
 - `rajguptacode/dhan-money-tracker` — local-first money tracker (vanilla JS PWA,
-  `localStorage`, own Apps Script Google Sheets bridge, design system, paise
-  integer money). Source of the design language and the Sheets bridge pattern.
+  `localStorage`, own Apps Script Google Sheets bridge, paise integer money).
+  Source of the Sheets bridge pattern only; the UI design is independent.
 
 ## Ground rules
 

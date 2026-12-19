@@ -20,13 +20,13 @@ const PAGES = {
   },
   trades: {
     title: "Trades",
-    eyebrow: "OnesuQ report · broker tradebook · manual business",
+    eyebrow: "Trade report · broker tradebook · manual business",
     iconName: "trend",
     phase: "Phase 3 & 4",
     summary: "Imports arrive in Phase 3 and the trade screens in Phase 4. Imported legs, open lots and manual business values cannot be recorded yet.",
     points: [
       "Broker tradebook CSV import with dedupe and an import log",
-      "OnesuQ report import with a parity check against the JS engine",
+      "Trade report import with a parity check against the JS engine",
       "FIFO round-trips: intraday, equity delivery STCG/LTCG, F&O",
       "Manual intraday/F&O and presumptive 44AD/44ADA values when nothing is imported"
     ],

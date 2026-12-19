@@ -10,15 +10,14 @@ start Phase 1 with these.
 | Q3 | **Hosting/access** | GitHub Pages from `main` (public Pages requires public repo or paid plan; private repo Pages needs Pro) / local-only Termux when private | Public Pages = site is publicly reachable (no personal data in it, but still public). Could also keep repo public with zero user data |
 | Q4 | **Which tax year first?** | Both rules files in Phase 1; optimize + test **TY 2026-27 (FY 2026-27, Act 2025)** first, AY 2026-27 right behind | Act 2025 form names (130/168) are newer; `tbc` items need your awareness |
 | Q5 | **Do you need official portal-upload ITR JSON in v1?** | **No** — v1 exports working paper (print/PDF), JSON backup, CSV summary, copy-ready figures. Official ITR JSON needs the notified schema + utility validation → later phase | Portal JSON is a big schema; guessing it risks silently wrong filings |
-| Q6 | **OnesuQ changes allowed?** | Yes — add only `tests/test_tax.py` (pytest) to pin the tax engine; do **not** change engine/report shape without a separate ask. Alternative: leave OnesuQ untouched and only copy small reference functions | Tests in OnesuQ give us a trustworthy oracle; touching it needs your OK/push rights |
-| Q7 | **Where do real tradebooks come from?** | OnesuQ F&O (Zerodha) + Zerodha equity CSV / other broker (Upstox/Groww/Dhan/ICICI)? One real (redacted) sample per broker if you want an adapter | v1 ships Zerodha column aliases + OnesuQ export; other formats may need their own alias maps |
-| Q8 | **Google Sheet:** reuse an existing spreadsheet or new one? | **New spreadsheet** created by the Apps Script itself (same as `dhan-money-tracker`); separate script deployment from the tracker | One script = one spreadsheet; sharing one script between tracker and tax tool couples their schemas |
-| Q9 | **PAN handling** | Optional, stored only in `localStorage`, masked in UI, excluded from exports/Sheet/snapshots | If you never want PAN in the browser, drop the field entirely |
-| Q10 | **Real OnesuQ paper ledger** | Excluded from filing data; if you want, show a clearly-labelled "what-if / simulation" card that never feeds totals | Paper P&L is simulated; filing it would be wrong |
-| Q11 | **UI language** | English only v1 (strings kept simple), Hindi/Hinglish later | Matches docs; adding a language layer now is extra work |
-| Q12 | **Live demo data in repo?** | Synthetic fixtures only (never real PAN/ABCDE1234F, real tradebook, or real salary) | Public repo hygiene |
-| Q13 | **Who is "v1 user": you only, or family?** | One profile per year; household/family members (multi-PAN) later | Family filing changes state shape and navigation |
-| Q14 | **Which target is the deadline?** | No deadline — phase-by-phase; ITR filing season for TY 2026-27 (Jul 2027 due date) is the natural finish line | Sets urgency and how much to polish now |
+| Q6 | **Where do real tradebooks come from?** | Broker F&O (Zerodha) + Zerodha equity CSV / other broker (Upstox/Groww/Dhan/ICICI)? One real (redacted) sample per broker if you want an adapter | v1 ships Zerodha column aliases + trade report JSON import; other formats may need their own alias maps |
+| Q7 | **Google Sheet:** reuse an existing spreadsheet or new one? | **New spreadsheet** created by the Apps Script itself (same as `dhan-money-tracker`); separate script deployment from the tracker | One script = one spreadsheet; sharing one script between tracker and tax tool couples their schemas |
+| Q8 | **PAN handling** | Optional, stored only in `localStorage`, masked in UI, excluded from exports/Sheet/snapshots | If you never want PAN in the browser, drop the field entirely |
+| Q9 | **Real paper-trading ledger** | Excluded from filing data; if you want, show a clearly-labelled "what-if / simulation" card that never feeds totals | Paper P&L is simulated; filing it would be wrong |
+| Q10 | **UI language** | English only v1 (strings kept simple), Hindi/Hinglish later | Matches docs; adding a language layer now is extra work |
+| Q11 | **Live demo data in repo?** | Synthetic fixtures only (never real PAN/ABCDE1234F, real tradebook, or real salary) | Public repo hygiene |
+| Q12 | **Who is "v1 user": you only, or family?** | One profile per year; household/family members (multi-PAN) later | Family filing changes state shape and navigation |
+| Q13 | **Which target is the deadline?** | No deadline — phase-by-phase; ITR filing season for TY 2026-27 (Jul 2027 due date) is the natural finish line | Sets urgency and how much to polish now |
 
 ## Assumptions I will proceed on if you don't object
 

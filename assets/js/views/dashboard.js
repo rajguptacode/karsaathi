@@ -11,7 +11,7 @@ function hasTrades(year) {
   return (
     len(t.imports) > 0 ||
     len(t.legs) > 0 ||
-    t.onesuqReport != null ||
+    t.tradeReport != null ||
     m.intradayPnl != null ||
     m.fnoPnl != null ||
     m.fnoTurnover != null
@@ -83,7 +83,7 @@ function importsPanel(year, meta) {
   const body = imports.length
     ? '<ul class="import-list">' + imports.map((item) => {
         const name = item.fileName || item.name || "Imported file";
-        const kind = item.kind === "onesuq-report" ? "OnesuQ report" : item.kind === "tradebook" ? "Tradebook CSV" : String(item.kind || "Import");
+        const kind = item.kind === "trade-report" || item.kind === "report" ? "Trade report" : item.kind === "tradebook" ? "Tradebook CSV" : "Import";
         const rows = Number.isFinite(item.rows) ? pluralize(item.rows, "row") : "";
         const when = item.at ? formatDateTime(item.at) : "";
         return (
@@ -94,7 +94,7 @@ function importsPanel(year, meta) {
         );
       }).join("") + "</ul>"
     : '<div class="empty is-tight"><span class="empty-icon" aria-hidden="true">' + icon("upload") + "</span>" +
-      '<h3>Nothing imported yet</h3><p>OnesuQ reports and broker tradebook CSVs arrive in Phase 3. Every imported file will be listed here with its row count.</p></div>';
+      '<h3>Nothing imported yet</h3><p>Trade report JSON and broker tradebook CSVs arrive in Phase 3. Every imported file will be listed here with its row count.</p></div>';
 
   return (
     '<section class="panel" aria-labelledby="imports-title">' +
@@ -114,7 +114,7 @@ export function render(state, ctx = {}) {
   const steps = [
     { href: "#/settings", label: "Profile", detail: "Name, age band and residency", done: Boolean(profile.name) },
     { href: "#/income", label: "Income", detail: "Salary, house property, other sources", done: len(year.salary) + len(year.houseProperties) + len(year.otherIncome) > 0 },
-    { href: "#/trades", label: "Trades", detail: "OnesuQ report or broker tradebook", done: hasTrades(year) },
+    { href: "#/trades", label: "Trades", detail: "Trade report or broker tradebook", done: hasTrades(year) },
     { href: "#/deductions", label: "Deductions", detail: "Old-regime claims (80C, 80D, 24(b)…)", done: len(year.deductions) > 0 },
     { href: "#/taxes", label: "Taxes paid", detail: "TDS, TCS and advance challans", done: hasTaxes(year) }
   ];

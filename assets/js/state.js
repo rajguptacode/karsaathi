@@ -12,7 +12,7 @@ export const AGE_BANDS = ["lt60", "60to79", "80plus"];
 export const RESIDENTIAL_STATUSES = ["resident", "nonResident"];
 export const THEMES = ["auto", "light", "dark"];
 
-const TRADE_SOURCES = ["manual", "tradebook", "onesuq-report", "mixed"];
+const TRADE_SOURCES = ["manual", "tradebook", "report", "mixed"];
 const PRESUMPTIVE_SCHEMES = ["44AD", "44ADA", "44AE"];
 const PAN_RAW = /^[A-Z]{5}[0-9]{4}[A-Z]$/;
 const PAN_MASKED = /^[A-Z]{5}•{4}[A-Z]$/;
@@ -49,7 +49,7 @@ export function defaultYear(profile = {}) {
       source: "manual",
       imports: [],
       legs: [],
-      onesuqReport: null,
+      tradeReport: null,
       manual: {
         intradayPnl: null,
         fnoPnl: null,
@@ -107,7 +107,7 @@ function normalizeYear(raw, profile) {
       source: TRADE_SOURCES.includes(trades.source) ? trades.source : "manual",
       imports: objectsOnly(trades.imports),
       legs: objectsOnly(trades.legs),
-      onesuqReport: isPlainObject(trades.onesuqReport) ? clone(trades.onesuqReport) : null,
+      tradeReport: isPlainObject(trades.tradeReport) ? clone(trades.tradeReport) : null,
       manual: {
         intradayPnl: moneyOrNull(manual.intradayPnl),
         fnoPnl: moneyOrNull(manual.fnoPnl),
