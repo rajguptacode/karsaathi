@@ -173,16 +173,20 @@ Exported by the owner's trading tool (one file per financial year). Shape
   "rebate": { "new": { "maxIncome": 120000000, "maxRebate": 6000000, "marginalRelief": true },
               "old": { "maxIncome": 50000000, "maxRebate": 1250000, "marginalRelief": false },
               "residentsOnly": true, "slabTaxOnly": true },
-  "surcharge": { "new": [ { "above": 50000000, "ratePct": 10 }, { "above": 100000000, "ratePct": 15 },
-                          { "above": 200000000, "ratePct": 25 } ],
-                 "old": [ { "above": 50000000, "ratePct": 10 }, { "above": 100000000, "ratePct": 15 },
-                          { "above": 200000000, "ratePct": 25 }, { "above": 500000000, "ratePct": 37 } ],
+  "surcharge": { "new": [ { "above": 500000000, "ratePct": 10 }, { "above": 1000000000, "ratePct": 15 },
+                          { "above": 2000000000, "ratePct": 25 } ],
+                 "old": [ { "above": 500000000, "ratePct": 10 }, { "above": 1000000000, "ratePct": 15 },
+                          { "above": 2000000000, "ratePct": 25 }, { "above": 5000000000, "ratePct": 37 } ],
                  "specialRateCapPct": 15, "marginalRelief": true },
   "cessPct": 4,
   "capitalGains": { "equityStcgPct": 20, "equityLtcgPct": 12.5, "equityLtcgExemption": 12500000,
                     "otherLtcgPct": 12.5, "ltcgHoldingMonths": 12 },
   "deductionCaps": { "80C": 15000000, "80CCD1B": 5000000, "80TTA": 1000000, "80TTB": 5000000,
                      "24bSelfOccupied": 20000000, "80D": 5000000, "80E": null, "80G": null },
+  // v1 notes: caps are old-regime-only; 80D is a flat ₹50k cap (the ₹25k self /
+  // parents split is a Phase 4 input rule); 80TTB (seniors) vs 80TTA eligibility
+  // is checked at input time; null caps (80E/80G) are returned as
+  // `deductionsIgnored` so the UI can flag them instead of silently dropping.
   "setOff": { "hpLossInterHeadCap": 20000000, "carryForwardYears": { "stcl": 8, "ltcl": 8,
               "speculative": 4, "nonSpeculative": 8, "houseProperty": 8 } },
   "advanceTax": { "instalments": [ { "due": "2026-06-15", "cumPct": 15 }, { "due": "2026-09-15", "cumPct": 45 },
@@ -199,30 +203,33 @@ Exported by the owner's trading tool (one file per financial year). Shape
 ## 4. Computed models
 
 ```jsonc
-// ComputeResult (immutable, returned by tax/compute.js)
+// ComputeResult (immutable, returned by tax/compute.js — Phase 2a shape;
+// Phase 2b adds heads/setOff/gti and the advance schedule rows)
 {
   "taxYear": "2026-27", "rulesVersion": "ty-2026-27@1",
-  "heads": {
-    "salary": { "gross": 0, "exempt": 0, "stdDeduction": 0, "professionalTax": 0, "income": 0 },
-    "houseProperty": { "income": 0, "disallowedLoss": 0 },
-    "otherSources": { "savingsInterest": 0, "other": 0, "income": 0 },
-    "capitalGains": { "stcgEquity": 0, "ltcgEquity": 0, "ltcgOther": 0, "exemptionUsed": 0 },
-    "business": { "speculative": 0, "nonSpeculative": 0, "presumptive": 0 }
+  "capitalGains": {
+    "netStcg": 0, "netLtcgEquity": 0, "netLtcgOther": 0,
+    "exemptionUsed": 0, "taxableStcg": 0, "taxableLtcg": 0, "tax": 0,
+    "carriedForward": { "stcl": 0, "ltcl": 0 }
   },
-  "setOff": [ /* { from, to, amount, rule } */ ],
-  "gti": 0, "deductions": [ /* { section, claimed, allowed, disallowed, regime } */ ],
-  "totalIncome": 0,
   "regimes": {
-    "new": { "totalIncome": 0, "slabTax": 0, "specialTax": 0, "rebate": 0,
-             "surcharge": 0, "cess": 0, "totalLiability": 0, "effectiveRatePct": 0 },
+    "new": { "totalIncome": 0, "standardDeduction": 0, "slabIncome": 0,
+             "deductions": 0, "deductionsIgnored": [ /* { section, claimed } */ ],
+             "slabTax": 0, "specialTax": 0, "rebate": 0, "surcharge": 0,
+             "cess": 0, "totalLiability": 0, "effectiveRatePct": 0,
+             "advanceTaxBase": 0, "net": 0 },
     "old": { /* … */ }
   },
   "recommended": "new", "saving": 0,
   "taxesPaid": { "tds": 0, "tcs": 0, "advance": 0, "selfAssessment": 0, "total": 0 },
-  "net": { "new": 0, "old": 0 },          // positive = payable, negative = refund
-  "advanceSchedule": [ /* AdvanceTaxRow */ ],
-  "trace": { /* trace tree: nodeId → { label, inputs[], ruleCite, value } */ }
+  "trace": [ /* { id, label, value } */ ]
 }
+
+// `totalIncome` includes net capital gains after set-off but before the
+// ₹1.25 L equity LTCG exemption (so rebate/surcharge thresholds see it).
+// `advanceTaxBase` = totalLiability − TDS − TCS (the advance-tax threshold
+// and instalments are computed on it). `net` = totalLiability − taxesPaid.total
+// per regime (positive = payable, negative = refund). `saving` = old − new.
 
 // Finding (review.js)
 { "id": "RC-10", "severity": "high", "title": "Turnover above audit threshold",

@@ -50,7 +50,7 @@ Each is a separate test with the literal expected numbers and a comment/derivati
 | G-03 | New, taxable ₹12,70,588 and ₹12,80,000 | at the relief crossover, tax = plain slab tax; above crossover marginal relief = 0 |
 | G-04 | New, salary gross ₹9,75,000 (std ded 75k → slab income ₹9,00,000) + equity STCG ₹1,00,000 → total income ₹10,00,000 (≤ ₹12 L) | slab tax ₹30,000 fully rebated; rebate must **not** offset the ₹20,000 STCG tax; surcharge 0; cess 4% → total **₹20,800** |
 | G-05 | Old, taxable ₹5,00,000, resident <60 | slab tax ₹12,500, rebate ₹12,500, total ₹0 |
-| G-06 | Old, taxable ₹5,00,001 | no marginal relief in old regime → tax ₹12,500 + cess ₹500 = **₹13,000** |
+| G-06 | Old, taxable ₹5,00,001 | no marginal relief in old regime → tax ₹12,500.20 (₹12,500 + 20% of ₹1) + cess ₹500.01 = **₹13,000.21** (docs prose previously rounded to ₹13,000) |
 | G-07 | Old senior bands: taxable ₹5,00,000 at age 60–79 and 80+ | tax ₹0 (senior exemption limit), and 80+ threshold ₹5,00,000 |
 | G-08 | New, income ₹24,00,000 and ₹24,00,001 | boundary crossing into 30% slab computed exactly |
 | G-09 | Non-resident: rebate not applied (RC-13) | total tax without rebate |
@@ -67,7 +67,7 @@ Each is a separate test with the literal expected numbers and a comment/derivati
 | G-15 | STCL ₹50,000 + STCG ₹80,000 | net STCG ₹30,000 (set-off same head) |
 | G-16 | STCL ₹50,000 + LTCG ₹2,00,000 | STCL sets off LTCG; LTCG after STCL = ₹1,50,000, then apply exemption ₹1,25,000 → ₹25,000 @12.5% (confirm exemption vs set-off order against notified instructions — flag `tbc`) |
 | G-17 | LTCL ₹50,000 + STCG ₹80,000 | **not allowed** (LTCL cannot set off STCG) — STCG ₹80,000 taxed 20%; LTCL carried forward |
-| G-18 | LTCG ₹1,00,000 + b/f STCL (₹40,000, within 8 yrs) | aggregate LTCG ₹1,40,000 → exemption ₹1,25,000 → ₹15,000 @12.5% |
+| G-18 | LTCG ₹1,00,000 + b/f STCL (₹40,000, within 8 yrs) | STCL set off first → net LTCG ₹60,000 → within ₹1,25,000 exemption → nil tax; no loss left to carry forward |
 
 ### 3.3 Surcharge & cess (indicative)
 

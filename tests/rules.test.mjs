@@ -185,19 +185,19 @@ test("surcharge bands, special-rate cap 15% and marginal relief", () => {
     assert.deepEqual(
       r.surcharge.new,
       [
-        { above: 50000000, ratePct: 10 },
-        { above: 100000000, ratePct: 15 },
-        { above: 200000000, ratePct: 25 }
+        { above: 500000000, ratePct: 10 },
+        { above: 1000000000, ratePct: 15 },
+        { above: 2000000000, ratePct: 25 }
       ],
       ty + " surcharge.new"
     );
     assert.deepEqual(
       r.surcharge.old,
       [
-        { above: 50000000, ratePct: 10 },
-        { above: 100000000, ratePct: 15 },
-        { above: 200000000, ratePct: 25 },
-        { above: 500000000, ratePct: 37 }
+        { above: 500000000, ratePct: 10 },
+        { above: 1000000000, ratePct: 15 },
+        { above: 2000000000, ratePct: 25 },
+        { above: 5000000000, ratePct: 37 }
       ],
       ty + " surcharge.old"
     );

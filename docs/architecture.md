@@ -109,7 +109,7 @@ trading tool and keeps the raw file for trace.
 Runtime makes zero requests except when the user triggers Test/Push/Pull to
 their own Apps Script URL. A CSP meta tag restricts `connect-src` to
 `script.google.com` / `script.googleusercontent.com` (and `'self'` for dev).
-No remote fonts/scripts (fonts self-hosted from Dhan's assets).
+No remote fonts/scripts (OFL fonts self-hosted: Hanken Grotesk, IBM Plex Mono).
 
 ### ADR-09 — Tests only with `node --test`
 No Jest/Vitest dependency. Engine, imports, review checks and state
@@ -172,7 +172,7 @@ karsaathi/
   index.html  manifest.webmanifest  sw.js
   assets/
     css/{tokens,base,components,views}.css
-    fonts/…                      # self-hosted from Dhan (copied in Phase 1)
+    fonts/…                      # self-hosted OFL woff2 (Phase 1)
     js/
       app.js  router.js  state.js  money.js  sheets.js
       tax/{slabs,rebate,surcharge,capital-gains,business,setoff,compute,

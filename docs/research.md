@@ -224,7 +224,7 @@ Borrow (cheap, high value):
 5. **Clear labelling of Act/year** (Form 130, Form 168, TY 2026-27 vs
    AY 2026-27) is a current differentiator and prevents year-mix-up errors.
 6. **Privacy story** ("no account, no server, data in your browser/your own
-   Sheet") mirrors the Dhan tracker and is stronger than any competitor's.
+   Sheet") mirrors the local-first reference tracker and is stronger than any competitor's.
 
 Do not copy: partner SDKs/OAuth/affiliates, expert marketplace, payments,
 notice-protection promises, portal automation (ERI/consent territory).

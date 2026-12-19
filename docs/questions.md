@@ -25,7 +25,7 @@ start Phase 1 with these.
   age < 60 default (age band selectable 60–79 / 80+ anyway).
 - No backend, no account, no analytics, no third-party runtime calls.
 - Zero npm runtime dependencies; Node's built-in `node --test`; static PWA in
-  vanilla ES modules; self-hosted fonts copied from the Dhan design system.
+  vanilla ES modules; self-hosted fonts (Hanken Grotesk, IBM Plex Mono).
 - Money integer paise; dates ISO; local state keys `ks.state.v1` /
   `ks.snapshots.v1`; rules files `rules/ty-2025-26.json`, `rules/ty-2026-27.json`.
 - The docs' "Not in scope for v1" list stays out: portal filing, AIS/26AS

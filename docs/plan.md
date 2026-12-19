@@ -1,10 +1,12 @@
 # Phased plan
 
-Status: **Phase 1 implemented and live (shell + state + rules)**; Phase 0
-(research + docs) is done. Phase 1 must clear its gate (review, tests, user
-smoke), then Phase 2 starts. User decisions taken: repo public, live preview on
-GitHub Pages. Each phase ends with a gate; do not start the next phase on a red
-gate.
+Status (19 Dec 2026): Phase 0 (research + docs) done; **Phase 1 live** (shell,
+state, rules, neutral report redesign — https://rajguptacode.github.io/karsaathi/);
+**Phase 2a implemented** (slabs, rebate, surcharge, capital gains, advance tax,
+compute + golden tests). Phase 2b (business income, inter-head set-off, FIFO
+round-trips) and Phases 3+ are next. User decisions taken: repo public, live
+preview on GitHub Pages. Each phase ends with a gate; do not start the next
+phase on a red gate.
 
 ## Rules for every phase
 
@@ -27,7 +29,7 @@ Exit gate: docs committed; open questions put to the user.
 | Task | Detail |
 | --- | --- |
 | Repo skeleton | `index.html`, `manifest.webmanifest`, `assets/{css,js,fonts,icons}`, `rules/`, `tests/`, `package.json`, `LICENSE`, `.nojekyll` per `architecture.md §6` (`sw.js` service worker deferred to Phase 7) |
-| Design tokens | Port `dhan-money-tracker` tokens/typography/fonts; components from `docs/design.md` |
+| Design tokens | Define neutral tokens/typography/fonts and components from `docs/design.md` |
 | Shell & router | Hash router, nav, year chip (`AY 2026-27` / `TY 2026-27`), empty states |
 | `money.js` | paise integer math, Indian grouping parser/formatter (`₹12,34,567`), `node --test` |
 | `state.js` | `ks.state.v1`, load/validate/migrate, seed defaults, per-year store, `ks.snapshots.v1` before destructive actions (max 4), JSON backup export/import with schema check, secret scrubbing |
@@ -39,6 +41,8 @@ Gate: app shell opens from `python3 -m http.server`; money + state tests green
 approves scaffold.
 
 ## Phase 2 — Tax engine (pure JS) + golden fixtures
+
+Progress: 2a done — `tax/{slabs,rebate,surcharge,capital-gains,advance-tax,compute}.js` with `tests/tax/*` (surcharge thresholds in rules corrected to paise). 2b to do — `business.js`, `setoff.js`/FIFO round-trips, trace UI, golden trade-report fixtures.
 
 | Task | Detail |
 | --- | --- |
@@ -69,7 +73,7 @@ Gate: all importer tests green; paper guard test proves rejection; no network.
 | --- | --- |
 | Profile & Settings | name, age band, residential status, optional masked PAN; year switch; snapshots list/restore/delete; backup export/import; reset (with snapshot) |
 | Income | Salary rows (multi-employer), house property, other sources — auto chips (standard deduction, 30% HP deduction), 24(b) cap indicator, empty/helper copy |
-| Deductions | old-only/both grouping, caps meters, collapse in new regime |
+| Deductions | old-only/both grouping, caps meters, collapse in new regime; 80D self/parents split, 80TTB senior-only vs 80TTA, and flag uncapped 80E/80G claims (`deductionsIgnored`) instead of dropping them |
 | Taxes paid | TDS entries, TCS, advance challans, self-assessment; auto-total |
 | Trades | import cards, summary tiles, tabs (Rounds / Open lots / Import log), row trace pills, paper warning banner |
 | Manual business | intraday/F&O manual values + presumptive toggle (44AD/44ADA) only when no imported trades |

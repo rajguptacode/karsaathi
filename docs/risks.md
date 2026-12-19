@@ -22,7 +22,7 @@ Ranked by "could silently produce a wrong tax number or lose data".
 | R-16 | **Competitor research limits** (static REA on marketing bundles; app surfaces behind login; TaxBuddy unreachable; pricing from search snapshots) | Confirmed | Low | Limitations stated in `research.md`; no architectural claims from marketing bundles; pricing/pages dated 19 Dec 2026 and treated as market context only |
 | R-17 | **Statutory rounding** (s.288A/288B nearest ₹10 vs paise display; 2025 Act numbers `tbc`) | Medium | Medium | Compute in paise, display rounded, parity tolerance ₹1; mark rounding rule `tbc` in rules file; test after verification |
 | R-18 | **Advance-tax/interest estimate inaccuracy** (234B/234C, TDS timing) | Medium | Medium | Label "indicative", show assumptions (TDS assumed spread across year), never claim exact interest |
-| R-19 | **Font/assets licensing** (fonts copied from Dhan repo) | Low | Low | Fonts are Fraunces / Hanken Grotesk / IBM Plex Mono (OFL family) — verify license files before bundling; fallback to system font stack |
+| R-19 | **Font/assets licensing** | Low | Low | Fonts are Hanken Grotesk / IBM Plex Mono (OFL family) — keep license files alongside the bundled woff2; fallback to system font stack |
 | R-20 | **Multi-device divergence** (edits on phone and laptop; Sheets is snapshot, not live sync) | Medium | Low | Sheet Pull is explicit and overwrites local (snapshot first); explain snapshot semantics in UI copy; JSON backup as portable copy |
 
 ## Standing risks in the environment
